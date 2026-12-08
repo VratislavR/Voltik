@@ -163,10 +163,7 @@ private fun TabScreen(tab: Tab, catalog: Catalog, store: Store, open: (String) -
 
 @Composable
 private fun SectionHeader(text: String) {
-    Text(
-        text, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = Spacing.m, end = Spacing.m, top = Spacing.m, bottom = Spacing.xs).semantics { heading() },
-    )
+    SectionBand(text, Modifier.padding(start = Spacing.m, end = Spacing.m, top = Spacing.m, bottom = Spacing.xs))
 }
 
 private fun groupIcon(group: String): ImageVector = when (group) {

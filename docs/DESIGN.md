@@ -34,9 +34,16 @@ Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol p
 - Nadpisy sekcií sú označené ako `heading()`. Výsledok a verdikt sú `liveRegion`, TalkBack ich prečíta po zmene.
 - Pri 200 % písme sa popisky dolnej lišty zmenšujú (`autoSize`) a nelámu sa. Overené náhľadom `docs/screenshots/05-velke-pismo.png`.
 
+## Vzhľad podľa tlačeného ťaháka (0.2.0)
+- Predloha: Elektro ťahák SPŠ (PDF). Preberáme farby a typografické vzory, nie logá ani hlavičku školy.
+- Farby (svetlá téma): primary #0038A5 (biely text 9,7 : 1), secondaryContainer limetková #C8E63C (tmavý text #141F00), primaryContainer #E9F0FA pre vzorce, text #121619 na bielej.
+- `SectionBand`: modrý pás, limetkový štvorček 10 dp, veľké písmená s rozostupom 1,5 sp; TalkBack číta pôvodný text ako nadpis. Používa sa v zoznamoch, učive a kalkulačkách (Vzorec, Režim výpočtu, Výsledok).
+- `FormulaBox`: vzorec neproporcionálnym písmom na svetlomodrom pozadí.
+- Vypočítané dlaždice v schéme, vybraný režim a aktívna záložka sú limetkové; zadané hodnoty modré.
+
 ## Schémy a farebný kód
 - Schéma je dáta (`calc/Schematic.kt`), kreslí ju `ui/SchematicView.kt` farbou `onSurface`; značky podľa STN EN 60617 (rezistor ako obdĺžnik).
-- Dlaždice: zadaná hodnota = `primary`, vypočítaná = `secondaryContainer`, nezadaná = obrys a „?“. Ťuknutie otvorí dialóg s rovnakou kontrolou čísla ako textové pole.
+- Dlaždice: zadaná hodnota = `primary`, vypočítaná = `secondaryContainer` (limetková), nezadaná = obrys a „?“. Ťuknutie otvorí dialóg s rovnakou kontrolou čísla ako textové pole.
 - Farebné stĺpce: 48 dp vysoké, text čierny alebo biely podľa vyššieho kontrastu, vybraná farba má 3 dp rámik `primary`, rola RadioButton.
 - Pri písme nad 130 % sa schéma aj farebné stĺpce nahradia klasickými poľami, aby sa nič neprekrývalo.
 

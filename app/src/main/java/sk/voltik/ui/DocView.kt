@@ -34,13 +34,13 @@ fun DocView(doc: Doc) {
 @Composable
 private fun BlockView(block: Block) {
     when (block) {
-        is Block.Heading -> Text(rich(block.text), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
+        is Block.Heading -> SectionBand(block.text.replace("**", "").replace("`", ""))
         is Block.Para -> Text(rich(block.text), style = MaterialTheme.typography.bodyLarge)
         is Block.Bullets -> Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
             block.items.forEach { Text(rich(if (it.startsWith("    ")) it else "•  $it"), style = MaterialTheme.typography.bodyLarge) }
         }
-        is Block.Warning -> Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer)) {
-            Text(rich(block.text), Modifier.padding(Spacing.m), color = MaterialTheme.colorScheme.onSecondaryContainer)
+        is Block.Warning -> Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
+            Text(rich(block.text), Modifier.padding(Spacing.m), color = MaterialTheme.colorScheme.onErrorContainer)
         }
         is Block.Table -> TableView(block)
     }

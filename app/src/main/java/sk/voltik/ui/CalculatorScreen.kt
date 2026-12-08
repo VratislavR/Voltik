@@ -29,6 +29,9 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedCard
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.ui.unit.dp
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -99,14 +102,10 @@ fun CalculatorScreen(calc: Calculator) {
         verticalArrangement = Arrangement.spacedBy(Spacing.m),
     ) {
         Text(calc.description, style = MaterialTheme.typography.bodyLarge)
-        Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh)) {
-            Column(Modifier.padding(Spacing.m)) {
-                Text(stringResource(R.string.formula), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(calc.formula, style = MaterialTheme.typography.titleMedium)
-            }
-        }
+        SectionBand(stringResource(R.string.formula))
+        FormulaBox(calc.formula)
         if (calc.modes.size > 1) {
-            Text(stringResource(R.string.mode), style = MaterialTheme.typography.labelLarge)
+            SectionBand(stringResource(R.string.mode))
             FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
                 calc.modes.forEachIndexed { i, m ->
                     FilterChip(selected = i == modeIndex, onClick = { modeIndex = i }, label = { Text(m.label) })
@@ -192,9 +191,9 @@ private fun ResultCard(calc: Calculator, outcome: Outcome, inputs: List<Pair<Str
         is Outcome.Ok -> {
             val r = outcome.result
             var showSteps by rememberSaveable { mutableStateOf(false) }
-            Card(liveRegion.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
+            SectionBand(stringResource(R.string.results))
+            OutlinedCard(liveRegion.fillMaxWidth(), shape = MaterialTheme.shapes.extraSmall, border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary)) {
                 Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-                    Text(stringResource(R.string.results), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                     r.ok?.let { ok -> Verdict(ok) }
                     r.outputs.forEach { o ->
                         Column {

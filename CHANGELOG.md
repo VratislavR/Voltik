@@ -1,6 +1,9 @@
 # Zmeny
 
-## [Nevydané]
+## [0.2.0] - 2026-12-08
+### Zmenené
+- Nový vzhľad podľa tlačeného Elektro ťaháka: kráľovská modrá a limetková, nadpisy sekcií ako modré pásy s limetkovým štvorčekom, vzorce v svetlomodrých rámčekoch s neproporcionálnym písmom, výsledok v orámovanej karte.
+- Upozornenia „Pozor“ v učive sú červené (bezpečnosť), nie žlté.
 ### Pridané
 - Schémy zapojenia s dlaždicami hodnôt pri súčiastkach (Ohmov zákon, sériové a paralelné zapojenie, deliče, zdroj, mostík). Ťuknutím na dlaždicu sa zadá hodnota, vypočítané hodnoty sa zobrazia priamo v schéme.
 - Farebný kód rezistora a cievky: nakreslený rezistor s pásmi a stĺpce farieb na výber.
