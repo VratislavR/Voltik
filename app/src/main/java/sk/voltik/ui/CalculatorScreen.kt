@@ -134,7 +134,9 @@ fun CalculatorScreen(calc: Calculator) {
         if (mode.fields.any { it.options == null && !it.text }) {
             Text(stringResource(R.string.input_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        ResultCard(calc, outcome, mode.fields.map { it.label to valueOf(it) + if (it.unit.isNotEmpty() && it.options == null) " " + it.unit else "" })
+        ResultCard(calc, outcome, mode.fields.filter { valueOf(it).isNotBlank() }.map { f ->
+            f.label to (f.options?.getOrNull(valueOf(f).toInt()) ?: if (f.unit.isEmpty()) valueOf(f) else "${valueOf(f)} ${f.unit}")
+        })
     }
 }
 
