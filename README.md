@@ -1,15 +1,13 @@
 # Voltík
 
-Android aplikácia s elektro kalkulačkami, tabuľkami a pomôckami pre študentov stredných odborných elektro škôl (SOŠ).
-Inšpirácia: ElectroDoc. Vlastný obsah a dizajn, zameraný na slovenské učivo a normy.
-
-Stav: **verzia 0.1.0 (prvá funkčná)**. Bez reklám, bez účtu, úplne offline.
+Android aplikácia s elektro kalkulačkami, diagnostikou, tabuľkami, učivom a kvízom pre študentov stredných odborných elektro škôl (SOŠ/SPŠ).
+Zadarmo, bez reklám, bez účtu a úplne offline. Aplikácia nezbiera žiadne osobné údaje.
 
 | Kalkulačky | Výpočet s postupom | Diagnostika | Kvíz |
 |---|---|---|---|
 | ![](docs/screenshots/01-kalkulacky.png) | ![](docs/screenshots/02-ohmov-zakon.png) | ![](docs/screenshots/04-diagnostika.png) | ![](docs/screenshots/07-kviz.png) |
 
-## Čo už aplikácia obsahuje (0.1.0)
+## Funkcie
 
 | Záložka | Obsah |
 |---|---|
@@ -21,49 +19,51 @@ Stav: **verzia 0.1.0 (prvá funkčná)**. Bez reklám, bez účtu, úplne offlin
 
 Každá kalkulačka počíta hneď pri písaní, prijíma predpony (`4k7`, `100n`, `2,2M`), ukáže **postup výpočtu krok za krokom** a výsledok vie zdieľať ako text. Všade je vyhľadávanie (bez diakritiky), obľúbené a naposledy použité; svetlá aj tmavá téma.
 
-## Návrhy názvu
 
-| Názov | Prečo | Riziko |
-|---|---|---|
-| **Voltík** (pracovný) | krátky, slovenský, priateľský pre študentov, ľahko sa pamätá | over voľnosť na Google Play a doménu |
-| ElektroŠprt | vtipný, študentský | „šprt“ môže pôsobiť negatívne |
-| Ohmík | jasná elektro asociácia (Ohmov zákon) | podobné názvy existujú |
-| ElektroTahák | presne vystihuje použitie | „tahák“ = podvádzanie, škola nemusí odporúčať |
-| SOŠ Elektro Kit | popisný, dobre sa vyhľadáva | generický, ťažko sa odlíši |
+## Inštalácia
+1. Otvor [Releases](../../releases) a stiahni najnovší súbor `Voltik-vX.Y.Z.apk`.
+2. V telefóne povoľ inštaláciu z neznámych zdrojov pre prehliadač alebo správcu súborov a APK otvor.
+3. Vyžaduje Android 8.0 alebo novší.
 
-Premenovanie je teraz lacné (`app_name`, `namespace`, `applicationId`, balík `sk.voltik`), po prvom vydaní na Play sa `applicationId` už meniť nedá.
+> APK je podpísané debug kľúčom z GitHub Actions. Ak inštalácia novšej verzie zlyhá, najprv odinštaluj starú (obľúbené a výsledky kvízu sa stratia).
+
+## Zostavenie
+Aplikácia sa zostavuje **iba v GitHub Actions** (`.github/workflows/android.yml`), lokálne netreba JDK ani Android SDK.
+- **push na `main` a pull request:** unit testy, lint (zlyhá len na chybách) a debug APK. APK a reporty sú v artefaktoch behu.
+- **tag `vX.Y.Z`:** po úspešnom builde vznikne GitHub Release s APK `Voltik-vX.Y.Z.apk`.
+
+Postup vydania: zvýš `versionCode` a `versionName` v `app/build.gradle.kts`, počkaj na zelené CI, potom
+`git tag -a vX.Y.Z -m "Voltík X.Y.Z"` a `git push origin vX.Y.Z`.
+
+Ak máš JDK 21 a Android SDK, lokálne to isté spraví `./gradlew testDebugUnitTest lintDebug assembleDebug`.
 
 ## Technológie
-
-| Čo | Verzia (overené 2026-12-06) |
+| Čo | Verzia |
 |---|---|
-| Android Gradle Plugin | 9.5.3 |
-| Gradle (wrapper) | 9.9.3 |
-| Kotlin (vstavaný v AGP 9) | 2.5.0 |
-| Compose BOM | 2026.12.00 |
-| minSdk / targetSdk / compileSdk | 26 / 37 / 37 |
+| Kotlin + Jetpack Compose + Material 3 | Kotlin 2.5.0, Compose BOM 2026.12.00 |
+| Android Gradle Plugin / Gradle | 9.5.3 / 9.9.3 |
+| minSdk / targetSdk / compileSdk | 26 / 37 / 37.2 |
+| Testy | JUnit 4, Robolectric 4.18.1 (náhľady obrazoviek) |
+| CI | GitHub Actions: checkout v7, setup-java v6 (Temurin 21), setup-gradle v6, upload-artifact v7, download-artifact v8 |
 
-## Spustenie
+## Architektúra
+Jeden modul `app`, balíky podľa funkcie, bez databázy a sieťových volaní:
 
-1. Otvor priečinok v Android Studio (aktuálna stabilná verzia).
-2. Nechaj Gradle synchronizovať (stiahne Gradle 9.9.3 a SDK API 37).
-3. Spusti konfiguráciu `app` na emulátore alebo telefóne.
+| Balík | Obsah |
+|---|---|
+| `core` | čísla po slovensky (desatinná čiarka, predpony 4k7, 100n), rady E |
+| `calc` | dátovo riadené kalkulačky: polia, režimy, výpočet → výsledky + postup krok za krokom |
+| `content` | tabuľky, diagnostické mapy ÁNO/NIE, kvíz, jednoduchý Markdown (ťahák v `assets/tahak.md`) |
+| `Catalog.kt` | zoznam všetkého obsahu pre záložky a vyhľadávanie; obľúbené a história v SharedPreferences |
+| `ui` | Compose obrazovky (zoznam, kalkulačka, dokument, mapa, kvíz), téma v `ui/theme` |
 
-```
-gradlew assembleDebug            # APK na skúšku
-gradlew testDebugUnitTest        # unit testy + náhľady obrazoviek do docs/screenshots
-gradlew lintDebug
-```
+Novú kalkulačku pridáš ako `Calculator` v `calc/` a zaradíš ju do zoznamu `all`. Na obrazovku sa dostane automaticky.
 
-## GitHub Actions a vydanie
+## Autor
+[VratislavR](https://github.com/VratislavR). Obsah máp, ťaháku a kvízu vychádza z autorových e-bookov (Elektronika v mapách, Elektroinštalácia bez tajomstiev, Revízny technik, Elektro ťahák).
 
-Workflow `.github/workflows/android.yml` pri každom pushi na `main` spustí testy, lint a zostaví podpísané release APK (artefakt `Voltik-<verzia>`).
-Vydanie: tag `v0.2.0` alebo ručné spustenie s vyplnenou verziou → GitHub Release s APK a poznámkami z `CHANGELOG.md`. Základná verzia je v súbore `VERSION`.
-
-### Podpisovanie
-Kľúč nikdy nepatrí do repozitára. V GitHube nastav *Settings → Secrets and variables → Actions*:
-`KEYSTORE_BASE64` (výstup `base64 -w0 voltik.jks`), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
-Bez nich sa APK podpíše dočasným debug kľúčom, ktorý je pri každom behu iný. Takú verziu treba pred inštaláciou novšej odinštalovať.
+## Licencia
+Zdrojový kód je pod licenciou [MIT](LICENSE). Texty z e-bookov (diagnostické mapy, ťahák, otázky kvízu) sú autorským dielom autora a MIT licencia sa na ne nevzťahuje.
 
 ## Dokumentácia
 

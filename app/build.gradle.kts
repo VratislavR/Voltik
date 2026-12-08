@@ -13,24 +13,12 @@ android {
         applicationId = "sk.voltik"
         minSdk = 26
         targetSdk = 37
-        versionCode = (project.findProperty("appVersionCode") as String?)?.toInt() ?: 1
-        versionName = (project.findProperty("appVersionName") as String?) ?: "0.1.0"
-    }
-
-    // Podpisový kľúč je mimo repozitára: CI ho vytvorí zo secrets (KEYSTORE_BASE64…). Bez neho sa release podpíše debug kľúčom.
-    val releaseKeystore = file("release.keystore")
-    signingConfigs {
-        create("release") {
-            storeFile = releaseKeystore
-            storePassword = System.getenv("KEYSTORE_PASSWORD")
-            keyAlias = System.getenv("KEY_ALIAS")
-            keyPassword = System.getenv("KEY_PASSWORD")
-        }
+        versionCode = 1
+        versionName = "0.1.0"
     }
 
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName(if (releaseKeystore.exists()) "release" else "debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
@@ -39,6 +27,12 @@ android {
 
     buildFeatures {
         compose = true
+    }
+
+    // CI zlyhá len na chybách lintu, varovania iba hlási.
+    lint {
+        abortOnError = true
+        warningsAsErrors = false
     }
 
     testOptions {
