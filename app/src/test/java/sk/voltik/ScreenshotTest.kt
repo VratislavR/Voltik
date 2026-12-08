@@ -1,0 +1,77 @@
+package sk.voltik
+
+import android.graphics.Bitmap
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextInput
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import sk.voltik.calc.Basics
+import sk.voltik.content.Diagnostics
+import sk.voltik.ui.CalculatorScreen
+import sk.voltik.ui.DetailScaffold
+import sk.voltik.ui.MapScreen
+import sk.voltik.ui.VoltikApp
+import sk.voltik.ui.theme.VoltikTheme
+import java.io.File
+
+/** Náhľady hlavných obrazoviek (docs/screenshots). Zároveň overujú, že sa obrazovky vykreslia bez pádu. */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [36], qualifiers = "w360dp-h800dp-xxhdpi")
+class ScreenshotTest {
+    @get:Rule val rule = createComposeRule()
+
+    private val app get() = RuntimeEnvironment.getApplication()
+    private fun catalog() = Catalog(app.assets.open("tahak.md").bufferedReader().use { it.readText() })
+
+    private fun shoot(name: String, dark: Boolean = false, content: @Composable () -> Unit) {
+        rule.setContent { VoltikTheme(darkTheme = dark) { content() } }
+        rule.waitForIdle()
+        val dir = File("../docs/screenshots").apply { mkdirs() }
+        File(dir, "$name.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun store() = Store(app).apply { if (!disclaimerAccepted.value) acceptDisclaimer() }
+
+    @Test fun home() = shoot("01-kalkulacky") { VoltikApp(catalog(), store()) }
+
+    @Test fun ohm() {
+        shoot("02-ohmov-zakon") { DetailScaffold(Basics.ohm.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { CalculatorScreen(Basics.ohm) } } }
+        rule.onNodeWithText("Napätie U (nepovinné)").performTextInput("12")
+        rule.onNodeWithText("Odpor R (nepovinné)").performTextInput("4k7")
+        rule.onNodeWithText("Zobraziť postup výpočtu").performClick()
+        rule.waitForIdle()
+        File("../docs/screenshots/02-ohmov-zakon.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun dark() = shoot("03-ubytok-tmava", dark = true) {
+        DetailScaffold("Úbytok napätia na vedení", true, {}, {}) { CalculatorScreen(sk.voltik.calc.Installations.voltageDrop) }
+    }
+
+    @Test fun map() = shoot("04-diagnostika") { DetailScaffold(Diagnostics.diode.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { MapScreen(Diagnostics.diode) } } }
+
+    @Test @Config(fontScale = 2f) fun largeFont() = shoot("05-velke-pismo") { VoltikApp(catalog(), store()) }
+
+    @Test fun table() = shoot("06-tabulka") { DetailScaffold("Radenie vypínačov", false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { sk.voltik.ui.DocView(sk.voltik.content.Tables.switches) } } }
+
+    @Test fun quiz() {
+        shoot("07-kviz") { DetailScaffold(sk.voltik.content.Quiz.revision.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { sk.voltik.ui.QuizScreen(sk.voltik.content.Quiz.revision, store()) } } }
+        rule.onNodeWithText("A) 2,3 Ω").performClick()
+        rule.waitForIdle()
+        File("../docs/screenshots/07-kviz.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun disclaimer() = shoot("00-uvod") { VoltikApp(catalog(), Store(app)) }
+}

@@ -1,5 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Voltík</string>
-    <string name="home_placeholder">Elektro kalkulačky a pomôcky pre študentov SOŠ. Nástroje pribudnú čoskoro.</string>
+    <string name="tab_calc">Kalkulačky</string>
+    <string name="tab_diag">Diagnostika</string>
+    <string name="tab_tables">Tabuľky</string>
+    <string name="tab_learn">Učivo</string>
+    <string name="tab_quiz">Kvíz</string>
+    <string name="search">Hľadať</string>
+    <string name="search_clear">Vymazať hľadanie</string>
+    <string name="search_results">Výsledky hľadania</string>
+    <string name="search_empty">Nič sa nenašlo. Skús iné slovo, napríklad „istič“ alebo „delič“.</string>
+    <string name="favorites">Obľúbené</string>
+    <string name="recent">Naposledy použité</string>
+    <string name="favorite_add">Pridať do obľúbených</string>
+    <string name="favorite_remove">Odobrať z obľúbených</string>
+    <string name="back">Späť</string>
+    <string name="share">Zdieľať výsledok</string>
+    <string name="share_chooser">Zdieľať cez</string>
+    <string name="mode">Režim výpočtu</string>
+    <string name="optional">nepovinné</string>
+    <string name="invalid_number">Neplatné číslo. Príklady: 4,7 · 4k7 · 100n · 2,2M</string>
+    <string name="input_hint">Môžeš písať s predponou: p, n, u (µ), m, k, M, G. Napríklad 4k7 = 4 700.</string>
+    <string name="fill_values">Zadaj hodnoty a výsledok sa zobrazí hneď.</string>
+    <string name="results">Výsledok</string>
+    <string name="steps_show">Zobraziť postup výpočtu</string>
+    <string name="steps_hide">Skryť postup výpočtu</string>
+    <string name="passes">Vyhovuje</string>
+    <string name="fails">Nevyhovuje</string>
+    <string name="formula">Vzorec</string>
+    <string name="yes">Áno</string>
+    <string name="no">Nie</string>
+    <string name="restart">Začať znova</string>
+    <string name="step_back">O krok späť</string>
+    <string name="instrument">Prístroj</string>
+    <string name="before_start">Skôr než začneš</string>
+    <string name="step_n">Krok %1$d</string>
+    <string name="verdict_good">Dobrá</string>
+    <string name="verdict_bad">Chybná</string>
+    <string name="verdict_more">Ďalšie meranie</string>
+    <string name="verdict_found">Príčina</string>
+    <string name="map_good">V poriadku</string>
+    <string name="map_bad">Porucha</string>
+    <string name="tip">Tip z dielne</string>
+    <string name="warning">Pozor</string>
+    <string name="question_n">Otázka %1$d z %2$d</string>
+    <string name="next_question">Ďalšia otázka</string>
+    <string name="show_result">Zobraziť výsledok</string>
+    <string name="correct">Správne</string>
+    <string name="wrong">Nesprávne, správne je %1$s</string>
+    <string name="quiz_done">Hotovo</string>
+    <string name="quiz_best">Najlepší výsledok: %1$d z %2$d</string>
+    <plurals name="quiz_score">
+        <item quantity="one">%1$d správna odpoveď z %2$d</item>
+        <item quantity="few">%1$d správne odpovede z %2$d</item>
+        <item quantity="many">%1$d správnej odpovede z %2$d</item>
+        <item quantity="other">%1$d správnych odpovedí z %2$d</item>
+    </plurals>
+    <string name="disclaimer_title">Vitaj vo Voltíkovi</string>
+    <string name="disclaimer_text">Voltík je pomôcka na učenie pre študentov elektro odborov. Výsledky a hodnoty z noriem sú orientačné. Nenahrádza platné znenie STN, návody výrobcov ani odbornú spôsobilosť podľa vyhlášky 508/2009 Z. z.\n\nAplikácia funguje bez internetu, nemá reklamy a nezbiera žiadne osobné údaje.</string>
+    <string name="disclaimer_ok">Rozumiem</string>
 </resources>

@@ -1,0 +1,38 @@
+# Dizajnový systém Voltíka
+
+## Smer
+Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol pre 15 až 19-ročných príliš detský a fungoval len vo svetlej téme. Preto sme ho upravili:
+- **Vecný Material 3** bez dekorácií, aby sa obsah dal rýchlo čítať v dielni aj na hodine.
+- **Modrá** (elektrina, dôvera) ako primárna farba, **jantárová** (energia, upozornenie) ako sekundárna. Jantárovou sú označené obľúbené položky a upozornenia.
+- **Zelená (tertiary)** znamená *vyhovuje*, **červená (error)** *nevyhovuje*. Farba nikdy nie je jediný signál: vždy je pri nej aj ikona ✔/✖ a text.
+- Písmo je systémové Roboto (M3 typografická škála), dobre čitateľné a bez ďalšej závislosti.
+- **Dynamické farby (Android 12+) sú zámerne vypnuté**, aby farby výsledkov mali vždy overený kontrast.
+
+## Farby (`ui/theme/Color.kt`)
+| Rola | Svetlá | Tmavá |
+|---|---|---|
+| primary / onPrimary | #1B4F9C / #FFFFFF | #ADC6FF / #002E69 |
+| secondary (obľúbené, upozornenia) | #775A00 | #F8BD2A |
+| tertiary (vyhovuje) | #006E26 | #6DDD81 |
+| error (nevyhovuje) | #BA1A1A | #FFB4AB |
+| surface / onSurface | #FAF9FD / #1A1B20 | #121318 / #E3E2E9 |
+
+**Kontrast (WCAG):** text na podklade má 6,1 : 1 až 16,4 : 1. Verdikt na karte výsledku má najmenej 5,0 : 1. Všetko spĺňa minimum 4,5 : 1.
+
+## Rozostupy a tvary
+`Spacing`: 4 / 8 / 16 / 24 dp. Tvary sú predvolené M3 (karty 12 dp, polia 4 dp).
+
+## Vzory obrazoviek
+- **Zoznam:** vyhľadávanie (cez celý obsah, bez diakritiky), Obľúbené, Naposledy použité, skupiny.
+- **Kalkulačka:** popis → vzorec → režimy (FilterChip) → polia (zadané hodnoty sú obrysové polia) → výsledok vo vyplnenej karte (hlavné hodnoty väčším písmom) → rozbaľovací postup výpočtu → poznámky → zdieľanie.
+- **Diagnostická mapa:** prístroj a príprava → otázka s tlačidlami Áno/Nie → verdikt (dobrá / chybná / ďalšie meranie / príčina) → V poriadku, Porucha, Tip, POZOR.
+- **Tabuľky:** do 3 stĺpcov ako mriežka, širšie tabuľky ako karty „hlavička: hodnota“. Sú tak čitateľné aj na úzkom displeji a pri 200 % písme.
+
+## Prístupnosť
+- Dotykové plochy ≥ 48 dp (štandardné M3 komponenty).
+- Ikony majú `contentDescription`, dekoratívne ikony `null`.
+- Nadpisy sekcií sú označené ako `heading()`. Výsledok a verdikt sú `liveRegion`, TalkBack ich prečíta po zmene.
+- Pri 200 % písme sa popisky dolnej lišty zmenšujú (`autoSize`) a nelámu sa. Overené náhľadom `docs/screenshots/05-velke-pismo.png`.
+
+## Náhľady
+`docs/screenshots/` generuje `ScreenshotTest` (Robolectric, 360 × 800 dp) pri `gradlew testDebugUnitTest`.
