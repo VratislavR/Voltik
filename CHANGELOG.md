@@ -1,5 +1,14 @@
 # Zmeny
 
+## [0.3.0] - 2026-12-08
+### Pridané
+- 17 nových kalkulačiek (podľa ElectroDocu): reaktancia a rezonancia, filtre RC a RL, nabíjanie a vybíjanie kondenzátora, predradný rezistor pre LED, operačný zosilňovač, LM317, NE555, chladič, výdrž batérie, vzduchová cievka, šírka cesty na DPS, frekvencia a vlnová dĺžka, A/D prevodník, decibely, Pt100, prúdová slučka 4–20 mA, efektívna hodnota.
+- Schémy s dlaždicami pre filtre, nabíjanie kondenzátora a LED (nová značka LED).
+- Každá kalkulačka má vlastnú ikonu; pri súčiastkach je to jej schematická značka.
+### Zmenené
+- Rozloženie ako v ElectroDocu: modrá lišta Voltík so záložkami hore a hustý zoznam s ikonou a názvom (popis je až v detaile).
+- Zadané hodnoty v schéme sa zobrazujú s predponou (10 nF namiesto 10n F).
+
 ## [0.2.0] - 2026-12-08
 ### Zmenené
 - Nový vzhľad podľa tlačeného Elektro ťaháka: kráľovská modrá a limetková, nadpisy sekcií ako modré pásy s limetkovým štvorčekom, vzorce v svetlomodrých rámčekoch s neproporcionálnym písmom, výsledok v orámovanej karte.

@@ -62,6 +62,22 @@ class CalculatorTest {
 
     private fun out(r: sk.voltik.calc.Result, label: String) = r.outputs.first { it.label.startsWith(label) }.value
 
+    @Test fun electronicsKnownValues() {
+        val e = sk.voltik.calc.Electronics
+        assertEquals("0,3 mm (11,8 mil)", out(run(e.pcbTrace, 0, "I" to 1.0, "dT" to 10.0, "cu" to 1.0, "vr" to 0.0, "len" to null), "Min. šírka"))
+        assertEquals(138.505, e.rtd(100.0, 100.0), 0.001)
+        assertEquals(-50.0, e.rtdTemp(e.rtd(-50.0, 100.0), 100.0), 0.001)
+        assertEquals(1.607e-6, e.airCoil(10.0, 20.0, 20.0), 0.001e-6)
+        val led = run(e.led, 0, "U" to 12.0, "UF" to null, "IF" to 0.02, "farba" to 0.0, "n" to 1.0)
+        assertEquals("500 Ω", out(led, "Odpor R")); assertEquals("510 Ω", out(led, "Rezistor z radu"))
+        assertEquals("6,87 Hz", out(run(e.ne555, 0, "R1" to 1000.0, "R2" to 10_000.0, "C" to 10e-6), "Frekvencia"))
+        assertEquals("15,92 kHz", out(run(e.filters, 0, "R" to 1000.0, "C" to 10e-9, "f" to null), "Medzná"))
+        assertEquals("512", out(run(e.adc, 0, "n" to 10.0, "lo" to 0.0, "hi" to 5.0, "U" to 2.5), "Digitálna"))
+        assertEquals("11,77 V", out(run(e.lm317, 0, "R1" to 240.0, "R2" to 2000.0), "Výstupné"))
+        assertEquals("325,3 V", out(run(e.rms, 0, "w" to 0.0, "g" to 1.0, "U" to 230.0), "Amplitúda"))
+        assertEquals("6,021 dB", out(run(e.decibels, 0, "U1" to 1.0, "U2" to 2.0), "Zosilnenie"))
+    }
+
     @Test fun ohmFromAnyTwo() {
         val r = run(Basics.ohm, 0, "U" to 12.0, "R" to 4700.0, "I" to null, "P" to null)
         assertEquals("2,553 mA", out(r, "Prúd"))
@@ -140,8 +156,8 @@ class ContentTest {
     }
 
     @Test fun schematicTilesPointToFieldsOrOutputs() {
-        val src = File("src/main/java/sk/voltik/calc/Basics.kt").readText()
-        sk.voltik.calc.Basics.all.flatMap { it.modes }.forEach { m ->
+        val src = File("src/main/java/sk/voltik/calc/Basics.kt").readText() + File("src/main/java/sk/voltik/calc/Electronics.kt").readText()
+        (sk.voltik.calc.Basics.all + sk.voltik.calc.Electronics.electronics).flatMap { it.modes }.forEach { m ->
             m.schematic?.tiles?.forEach { t ->
                 assertTrue("${m.label}: ${t.id}", m.fields.any { it.id == t.id } || src.contains("\"${t.id}\")"))
             }

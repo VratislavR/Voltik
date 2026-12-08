@@ -43,7 +43,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRowDefaults
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -62,15 +69,6 @@ import sk.voltik.R
 import sk.voltik.Store
 import sk.voltik.Tab
 import sk.voltik.ui.theme.Spacing
-
-private val Tab.icon: ImageVector
-    get() = when (this) {
-        Tab.CALC -> Icons.Filled.Calculate
-        Tab.DIAG -> Icons.Filled.Troubleshoot
-        Tab.TABLES -> Icons.Filled.TableChart
-        Tab.LEARN -> Icons.AutoMirrored.Filled.MenuBook
-        Tab.QUIZ -> Icons.Filled.Quiz
-    }
 
 @Composable
 fun VoltikApp(catalog: Catalog, store: Store) {
@@ -95,32 +93,37 @@ fun VoltikApp(catalog: Catalog, store: Store) {
         return
     }
 
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            Tab.entries.forEach { t ->
-                item(
-                    selected = t == tab,
-                    onClick = { tab = t },
-                    icon = { Icon(t.icon, contentDescription = null) },
-                    label = {
-                        // Pri veľkom písme sa popisok zmenší namiesto zalomenia do viacerých riadkov.
-                        Text(stringResource(t.label), maxLines = 1, autoSize = TextAutoSize.StepBased(minFontSize = 5.sp, maxFontSize = MaterialTheme.typography.labelMedium.fontSize))
-                    },
-                )
+    // Rozloženie ako v ElectroDocu: modrá lišta s názvom a záložky hore, pod nimi hustý zoznam.
+    val c = MaterialTheme.colorScheme
+    Scaffold(topBar = {
+        Column {
+            TopAppBar(
+                title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold) },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = c.primary, titleContentColor = c.onPrimary),
+            )
+            PrimaryScrollableTabRow(
+                selectedTabIndex = tab.ordinal, containerColor = c.primary, contentColor = c.onPrimary, edgePadding = Spacing.s,
+                indicator = { TabRowDefaults.PrimaryIndicator(Modifier.tabIndicatorOffset(tab.ordinal, matchContentSize = true), width = Dp.Unspecified, color = c.secondaryContainer) },
+                divider = {},
+            ) {
+                Tab.entries.forEach { t ->
+                    Tab(selected = t == tab, onClick = { tab = t }, selectedContentColor = c.onPrimary, unselectedContentColor = c.onPrimary.copy(alpha = 0.8f),
+                        text = { Text(stringResource(t.label).uppercase(), fontWeight = FontWeight.Bold, letterSpacing = 1.sp, maxLines = 1) })
+                }
             }
-        },
-    ) {
-        TabScreen(tab, catalog, store, open)
+        }
+    }) { padding ->
+        TabScreen(tab, catalog, store, open, padding)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun TabScreen(tab: Tab, catalog: Catalog, store: Store, open: (String) -> Unit) {
+private fun TabScreen(tab: Tab, catalog: Catalog, store: Store, open: (String) -> Unit, padding: PaddingValues) {
     var query by rememberSaveable(tab) { mutableStateOf("") }
     val favorites = store.favorites.value
     val tabItems = remember(tab) { catalog.items.filter { it.tab == tab } }
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(tab.label)) }) }) { padding ->
+    run {
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = Spacing.l)) {
             item {
                 OutlinedTextField(
@@ -166,30 +169,13 @@ private fun SectionHeader(text: String) {
     SectionBand(text, Modifier.padding(start = Spacing.m, end = Spacing.m, top = Spacing.m, bottom = Spacing.xs))
 }
 
-private fun groupIcon(group: String): ImageVector = when (group) {
-    "Základy obvodov" -> Icons.Filled.ElectricBolt
-    "Elektroinštalácie" -> Icons.Filled.ElectricalServices
-    "Meranie súčiastok multimetrom" -> Icons.Filled.Memory
-    "Poruchy elektroinštalácie" -> Icons.Filled.Build
-    "Kódy a dekódery" -> Icons.Filled.Palette
-    "Ťahák" -> Icons.AutoMirrored.Filled.MenuBook
-    "Bezpečnosť" -> Icons.Filled.HealthAndSafety
-    "Testy" -> Icons.Filled.Quiz
-    else -> Icons.Filled.TableChart
-}
-
 @Composable
 private fun ItemRow(item: Item, favorite: Boolean, store: Store, open: (String) -> Unit, showTab: Boolean = false) {
     ListItem(
-        leadingContent = {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(40.dp)) {
-                Box(contentAlignment = Alignment.Center) {
-                    Icon(groupIcon(item.group), contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                }
-            }
-        },
-        headlineContent = { Text(item.title) },
-        supportingContent = { Text(if (showTab) "${stringResource(item.tab.label)} · ${item.subtitle}" else item.subtitle) },
+        leadingContent = { ItemIcon(item) },
+        headlineContent = { Text(item.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+        // Ako v ElectroDocu len názov; pri hľadaní aj záložka, aby bolo jasné, kde položka je.
+        supportingContent = if (showTab) { { Text(stringResource(item.tab.label)) } } else null,
         trailingContent = { FavoriteButton(favorite) { store.toggleFavorite(item.id) } },
         modifier = Modifier.clickable { open(item.id) },
     )

@@ -150,7 +150,7 @@ fun EditValueDialog(field: Field, initial: String, onDone: (String) -> Unit, onD
     )
 }
 
-private fun DrawScope.drawSchematic(s: Schematic, u: Float, color: Color) {
+fun DrawScope.drawSchematic(s: Schematic, u: Float, color: Color) {
     val w = 2.dp.toPx()
     fun p(x: Float, y: Float) = Offset(x * u, y * u)
     s.parts.forEach { part ->
@@ -183,6 +183,18 @@ private fun DrawScope.drawSchematic(s: Schematic, u: Float, color: Color) {
                             }
                         }
                         drawPath(path, color, style = Stroke(w))
+                    }
+                    Symbol.LED -> {
+                        // Dióda: trojuholník v smere prúdu, priečka na katóde, dve šípky von (svetlo).
+                        drawLine(color, q(-1f, 0f), q(-0.4f, 0f), w); drawLine(color, q(0.4f, 0f), q(1f, 0f), w)
+                        val tri = Path().apply { q(-0.4f, -0.45f).let { moveTo(it.x, it.y) }; q(-0.4f, 0.45f).let { lineTo(it.x, it.y) }; q(0.4f, 0f).let { lineTo(it.x, it.y) }; close() }
+                        drawPath(tri, color, style = Stroke(w))
+                        drawLine(color, q(0.4f, -0.45f), q(0.4f, 0.45f), w)
+                        listOf(-0.15f, 0.2f).forEach { a ->
+                            val from = q(a, -0.55f); val to = q(a + 0.3f, -0.95f)
+                            drawLine(color, from, to, w * 0.75f)
+                            drawLine(color, to, q(a + 0.12f, -0.9f), w * 0.75f); drawLine(color, to, q(a + 0.3f, -0.75f), w * 0.75f)
+                        }
                     }
                     Symbol.SOURCE -> {
                         // Zdroj napätia podľa STN EN 60617: kruh s čiarou v smere vodiča, + pri hornej svorke.

@@ -8,7 +8,7 @@ data class Schematic(val w: Float, val h: Float, val parts: List<Part>, val tile
 
 data class Tile(val id: String, val x: Float, val y: Float, val label: String)
 
-enum class Symbol { RESISTOR, CAPACITOR, INDUCTOR, SOURCE }
+enum class Symbol { RESISTOR, CAPACITOR, INDUCTOR, SOURCE, LED }
 
 sealed interface Part {
     data class Wire(val points: List<Pair<Float, Float>>) : Part
@@ -99,5 +99,20 @@ object Schematics {
         tile("R1", 6.4f, 2.5f); tile("R2", 6.4f, 6.5f); tile("R3", 10.2f, 2.5f)
         if (diagonal) { tile("U", 2.75f, 4.5f); tile("R4", 10.2f, 6.5f); tile("UAB", 6.4f, 4.5f, "U_AB") }
         else tile("Rx", 10.2f, 6.5f)
+    }
+
+    /** Článok filtra: pozdĺžna súčiastka hore, priečna k spoločnému vodiču. Výstup vpravo. */
+    fun filter(series: Symbol, seriesId: String, shunt: Symbol, shuntId: String) = schematic(11f, 7f) {
+        terminal(0.5f, 1.2f); wire(0.5f to 1.2f, 2.5f to 1.2f); comp(series, 3.5f, 1.2f); wire(4.5f to 1.2f, 10.5f to 1.2f); terminal(10.5f, 1.2f)
+        dot(7f, 1.2f); wire(7f to 1.2f, 7f to 2.6f); comp(shunt, 7f, 3.6f, vertical = true); wire(7f to 4.6f, 7f to 6f); dot(7f, 6f)
+        terminal(0.5f, 6f); wire(0.5f to 6f, 10.5f to 6f); terminal(10.5f, 6f)
+        tile(seriesId, 3.5f, 2.9f); tile("fc", 3.5f, 4.7f, "f_c"); tile(shuntId, 9.2f, 3.6f)
+    }
+
+    /** Zdroj, rezistor hore a súčiastka vpravo (nabíjanie C, LED). */
+    fun sourceRAnd(symbol: Symbol, id: String, label: String = id) = schematic(11f, 7f) {
+        comp(Symbol.SOURCE, 3f, 3.6f, vertical = true); wire(3f to 2.6f, 3f to 1.2f, 4.5f to 1.2f); comp(Symbol.RESISTOR, 5.5f, 1.2f)
+        wire(6.5f to 1.2f, 8f to 1.2f, 8f to 2.6f); comp(symbol, 8f, 3.6f, vertical = true); wire(8f to 4.6f, 8f to 6f, 3f to 6f, 3f to 4.6f)
+        tile("U", 1.2f, 3.6f); tile("R", 5.5f, 2.6f); tile(id, 9.8f, 3.6f, label)
     }
 }

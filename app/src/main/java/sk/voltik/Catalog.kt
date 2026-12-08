@@ -7,6 +7,7 @@ import androidx.core.content.edit
 import sk.voltik.calc.Basics
 import sk.voltik.calc.Calculator
 import sk.voltik.calc.Codes
+import sk.voltik.calc.Electronics
 import sk.voltik.calc.Installations
 import sk.voltik.content.DiagMap
 import sk.voltik.content.Diagnostics
@@ -41,6 +42,8 @@ class Catalog(tahak: String) {
         fun calcs(group: String, tab: Tab, list: List<Calculator>) =
             list.forEach { add(Item(it.id, tab, group, it.title, it.description, it.keywords, Content.Calc(it))) }
         calcs("Základy obvodov", Tab.CALC, Basics.all)
+        calcs("Elektronika", Tab.CALC, Electronics.electronics)
+        calcs("Prevody a snímače", Tab.CALC, Electronics.conversions)
         calcs("Elektroinštalácie", Tab.CALC, Installations.all)
         fun maps(group: String, list: List<DiagMap>) = list.forEach { add(Item(it.id, Tab.DIAG, group, it.title, it.subtitle, "", Content.Map(it))) }
         maps("Meranie súčiastok multimetrom", Diagnostics.components)

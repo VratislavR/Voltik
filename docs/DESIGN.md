@@ -41,6 +41,11 @@ Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol p
 - `FormulaBox`: vzorec neproporcionálnym písmom na svetlomodrom pozadí.
 - Vypočítané dlaždice v schéme, vybraný režim a aktívna záložka sú limetkové; zadané hodnoty modré.
 
+## Hlavná obrazovka (0.3.0)
+- Ako v ElectroDocu: modrá lišta „Voltík“, pod ňou posuvné záložky (veľké písmená, limetkový indikátor), hustý zoznam: ikona 40 dp v svetlomodrom štvorci + názov (max. 2 riadky). Popis položky je v detaile; pri hľadaní sa pod názvom ukáže záložka.
+- Ikony: súčiastkové kalkulačky kreslia schematickú značku (rovnaký kód ako schémy), ostatné Material ikony (`ui/ItemIcon.kt`).
+- Dolná navigácia zrušená, záložky sú hore aj na tablete.
+
 ## Schémy a farebný kód
 - Schéma je dáta (`calc/Schematic.kt`), kreslí ju `ui/SchematicView.kt` farbou `onSurface`; značky podľa STN EN 60617 (rezistor ako obdĺžnik).
 - Dlaždice: zadaná hodnota = `primary`, vypočítaná = `secondaryContainer` (limetková), nezadaná = obrys a „?“. Ťuknutie otvorí dialóg s rovnakou kontrolou čísla ako textové pole.

@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasImeAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
@@ -63,7 +64,7 @@ class ScreenshotTest {
         rule.mainClock.autoAdvance = false
         rule.onNodeWithContentDescription(tile).performClick()
         repeat(5) { rule.mainClock.advanceTimeByFrame(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
-        rule.onNode(hasSetTextAction()).performTextInput(value)
+        rule.onNode(hasSetTextAction() and hasImeAction(androidx.compose.ui.text.input.ImeAction.Done)).performTextInput(value)
         repeat(5) { rule.mainClock.advanceTimeByFrame(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
         rule.onNodeWithText("OK").performClick()
         repeat(5) { rule.mainClock.advanceTimeByFrame(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
@@ -80,6 +81,22 @@ class ScreenshotTest {
         enter("U: nezadané", "24"); enter("R1: nezadané", "10k"); enter("R2: nezadané", "4k7")
         rule.waitForIdle()
         File("../docs/screenshots/09-delic.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun led() {
+        val c = sk.voltik.calc.Electronics.led
+        shoot("10-led") { DetailScaffold(c.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { CalculatorScreen(c) } } }
+        enter("U: nezadané", "12")
+        rule.waitForIdle()
+        File("../docs/screenshots/10-led.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    @Test fun filter() {
+        val c = sk.voltik.calc.Electronics.filters
+        shoot("11-filter") { DetailScaffold(c.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { CalculatorScreen(c) } } }
+        enter("R: nezadané", "1k"); enter("C: nezadané", "10n")
+        rule.waitForIdle()
+        File("../docs/screenshots/11-filter.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test fun dark() = shoot("03-ubytok-tmava", dark = true) {

@@ -124,7 +124,7 @@ fun CalculatorScreen(calc: Calculator) {
                 val f = mode.fields.find { it.id == t.id }
                 val o = outputs.find { it.key == t.id }
                 when {
-                    f != null && valueOf(f).isNotBlank() -> TileState(t.label, if (f.unit.isEmpty()) valueOf(f) else "${valueOf(f)} ${f.unit}", TileKind.INPUT, f)
+                    f != null && valueOf(f).isNotBlank() -> TileState(t.label, Num.parse(valueOf(f), f.unit)?.let { Num.eng(it, f.unit) } ?: valueOf(f), TileKind.INPUT, f)
                     o != null -> TileState(t.label, o.value, TileKind.COMPUTED, f)
                     else -> TileState(t.label, "?", TileKind.EMPTY, f)
                 }
