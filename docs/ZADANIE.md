@@ -28,10 +28,10 @@
 
 ## Otvorené rozhodnutia
 - [ ] Konečný názov aplikácie (README.md) a ID balíka.
-- [ ] Zoznam nástrojov pre MVP (docs/FUNKCIE.md).
+- [x] Rozsah aplikácie: návrh v docs/ROZSAH-APLIKACIE.md (čaká na schválenie).
 - [ ] minSdk 26 — OK?
-- [ ] Jazyky: len slovenčina, alebo aj čeština/angličtina?
-- [ ] Monetizácia.
+- [x] Jazyky: len slovenčina (návrh).
+- [x] Monetizácia: zadarmo, bez reklám (návrh).
 
 ## Ďalšie kroky (podľa postupu android-app-studio)
 1. Doplniť zadanie a MVP zoznam nástrojov.
