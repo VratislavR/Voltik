@@ -85,6 +85,8 @@ Stĺpec *SOŠ*: ★ = priamo v učive, ☆ = užitočné rozšírenie, · = okra
 | PIC ICSP / AVR ISP | Free | · |
 | Farby vodičov DIN 47100 | Pro | · |
 | Zásuvky a zástrčky vo svete, IEC, NEMA konektory | Pro | · |
+| PCI / PCI Express zbernica | Pro | · |
+| Vzorce a informácie k nástrojom (f(x)) | Pro | ★ |
 | Farby vodičov podľa STN EN 60445 (L1/L2/L3, N, PE) | — | ★ |
 
 ## 5. Pinouty konektorov a dosiek

@@ -41,3 +41,4 @@ gradlew assembleDebug
 
 - [docs/ZADANIE.md](docs/ZADANIE.md) — zadanie, otvorené rozhodnutia, ďalšie kroky
 - [docs/FUNKCIE.md](docs/FUNKCIE.md) — zoznam kandidátskych nástrojov (backlog)
+- [docs/ANALYZA-ELECTRODOC.md](docs/ANALYZA-ELECTRODOC.md) — rozbor vizuálu a obsahu ElectroDocu zo screenshotov
