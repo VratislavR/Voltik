@@ -11,3 +11,5 @@ build/
 *.jks
 *.keystore
 keystore.properties
+*.bundle
+*.apk
