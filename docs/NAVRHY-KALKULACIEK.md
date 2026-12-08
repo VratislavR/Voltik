@@ -1,9 +1,11 @@
-# Návrhy kalkulačiek a tabuliek z odborných webov
+# Návrhy kalkulačiek, tabuliek a obsahu
 
 Prejdené 2026-12-08: elektrolab.eu (prehľad kalkulačiek, 225 kalkulačiek v 19 kategóriách, 35 odborných článkov) a elmit.sk.
 **murat.sk (13 článkov) a silring.sk (1 článok) automatické čítanie odmietli.** Ich témy sú zaradené len podľa názvu článku (zdroj *MUR\**, *SIL\**).
 
 > Weby slúžia ako **inšpirácia, čo počítať**. Vzorce a hodnoty v tabuľkách vo Voltíku budú z noriem STN/EN a učebníc, nie skopírované z týchto webov.
+
+Sekcie D–F (č. 75–114) sú z podkladov od zadávateľa: ťaháky a e-booky (2026-12-08).
 
 **Ako vyberať:** napíš čísla, napríklad „1, 2, 5, 23–27“.
 Stĺpec *ED*: ✓ = ElectroDoc to má (free alebo Pro). Stĺpec *SOŠ*: ★ = priamo v učive, ☆ = rozšírenie.
@@ -94,6 +96,68 @@ Zdroje: EL = kalkulačka na elektrolab.eu, ELč = článok na elektrolab.eu, ELM
 | 72 | Prevody jednotiek | dB, W ↔ kWh, J ↔ Wh, °C ↔ °F, palce ↔ mm, AWG ↔ mm², Gauss ↔ Tesla, lm/lx/cd | ✓ (čiastočne) | ★ |
 | 73 | Morseov kód | prevod textu, zvuk | | ☆ |
 | 74 | Koaxiálny kábel, VSWR, ERP/EIRP | anténna technika pre slaboprúd/telekomunikácie | | ☆ |
+
+## D. Z tvojich ťahákov (Elektro ťahák .md a Elektro ťahák SPŠ .pdf)
+Ťahák sa dá dať do aplikácie takmer celý ako sekcia **„Ťahák“** (13 kapitol: veličiny, Ohmov zákon, obvody, C a L, striedavý prúd, filtre, značenie, polovodiče, zdroje, OZ, meranie, elektroinštalácia, bezpečnosť). Vzorce v ňom sú zároveň vzorcami pre kalkulačky. Nižšie sú len kalkulačky a karty, ktoré v A–C ešte nie sú.
+
+| # | Názov | Čo robí | ED | SOŠ |
+|---|---|---|---|---|
+| 75 | **Sekcia Ťahák** | 13 kapitol ťaháku ako prehľadné karty s vyhľadávaním, offline | | ★ |
+| 76 | Ohmovo koleso (interaktívne) | ťukneš na hľadanú veličinu (U, I, R, P) → jej 3 vzorce, rovno počíta | ✓ (len kalkulačka) | ★ |
+| 77 | Skutočný zdroj | U<sub>0</sub>, R<sub>i</sub>, I → svorkové napätie, skratový prúd, prispôsobenie (max. výkon, η = 50 %) | | ★ |
+| 78 | Delič prúdu | I, R1, R2 → prúdy vetvami | | ★ |
+| 79 | Théveninova náhrada | postup krok za krokom na jednoduchom obvode | | ★ |
+| 80 | Prechodový dej RC aj RL | nabíjanie, vybíjanie, zopnutie cievky; graf a tabuľka 1τ–5τ | ✓ (len RC) | ★ |
+| 81 | C a L z rozmerov | doskový kondenzátor (ε<sub>r</sub>, S, d), dlhá cievka (µ<sub>r</sub>, N, S, l) | ✓ (len cievka) | ★ |
+| 82 | Hodnoty signálu pre rôzne tvary | sínus, obdĺžnik, trojuholník: U<sub>max</sub>, U<sub>šš</sub>, U<sub>ef</sub>, U<sub>stred</sub>; upozornenie na True RMS | ✓ Pro (len sínus) | ★ |
+| 83 | Impedancia R a X paralelne | Z, cos φ (doplnok k sériovému RLC v č. 58) | | ★ |
+| 84 | Trojfázová sústava Y/D | U<sub>s</sub> ↔ U<sub>f</sub>, I<sub>s</sub> ↔ I<sub>f</sub>, P = √3·U·I·cos φ | | ★ |
+| 85 | Tranzistor ako spínač | I<sub>C</sub>, β, U<sub>riadenia</sub> → I<sub>B</sub> s presýtením, R<sub>B</sub>; pripomienka nulovej diódy | | ★ |
+| 86 | MOSFET straty | I<sub>D</sub>, R<sub>DS(on)</sub> → P, potreba chladiča | | ☆ |
+| 87 | Stabilizátor 78xx | U<sub>vst</sub>, U<sub>výst</sub>, I → strata, minimálne U<sub>vst</sub>, chladenie | | ★ |
+| 88 | OZ: sledovač, komparátor, sčítací | doplnok k invertujúcemu a neinvertujúcemu zapojeniu | ✓ (čiastočne) | ★ |
+| 89 | Osciloskop: odčítanie z obrazovky | dieliky × V/div → U, dieliky × s/div → T a f; útlm sondy 1×/10× | | ★ |
+| 90 | Domová inštalácia v praxi | svetelný 1,5 mm² B10, zásuvkový 2,5 mm² B16 + chránič, sporák 3f | | ★ |
+| 91 | Malé napätie ELV, SELV, PELV | limity AC/DC a čo je ochrana | | ★ |
+| 92 | Päť pravidiel bezpečnosti | vypnúť, zabezpečiť, overiť, uzemniť a skratovať, zakryť | | ★ |
+
+## E. Z e-booku Elektronika v mapách (180 strán)
+Najsilnejší a najunikátnejší obsah. ElectroDoc ani elektrolab nič podobné nemajú. Mapy sú rozhodovacie stromy ÁNO/NIE → v aplikácii **interaktívny sprievodca**: študent odpovedá a appka ho vedie k výsledku ✔ dobrá / ✖ chybná / → ďalšie meranie.
+
+| # | Názov | Obsah | SOŠ |
+|---|---|---|---|
+| 93 | **Meranie súčiastok multimetrom** (časť A, 100 máp) | rezistory A1–A10, kondenzátory A11–A21, cievky a transformátory A22–A27, elektromechanika A28–A50, diódy A51–A60, tranzistory a tyristory A61–A75, IO A76–A92, snímače A93–A100 | ★ |
+| 94 | **Diagnostika zdrojov a dosiek** (časť B, 60 máp) | čítanie schém B1–B12, lineárne zdroje B13–B24, spínané zdroje B25–B44, dosky spotrebičov B45–B60 (práčka, mikrovlnka, kotol, LED žiarovka…) | ☆ |
+| 95 | Multimeter za 5 minút | funkcie Ω, dióda, pípanie, V, F, hFE, A a kde multimeter klame | ★ |
+| 96 | Hodnoty do vrecka | dobrá vs. chybná hodnota pre všetky súčiastky na jednom mieste | ★ |
+| 97 | Značky STN EN 60617 a americké varianty | karta značiek (dopĺňa schematické značky) | ★ |
+| 98 | Bezpečnosť pri oprave elektroniky | 8 pravidiel: vybitie kondenzátorov, primárna strana zdroja, žiarovka v sérii, CAT II… | ★ |
+
+Návrh: do prvej verzie dať z časti A približne 25–30 máp, ktoré sú v učive (rezistor, SMD, trimer, NTC, varistor, kondenzátory, dióda, Zenerova dióda, LED, mostík, NPN/PNP, MOSFET, tyristor, triak, 78xx, LM317, 555, poistka, relé, transformátor). Zvyšok doplniť postupne, lebo každá mapa je dátový súbor a netreba pre ňu nový kód.
+
+## F. Z e-bookov pre revízneho technika (Merania a výpočty, Kontrolné zoznamy)
+Výpočty sú presne to, čo chýba v ElectroDocu aj na elektrolabe. Kontrolné zoznamy sú skôr pre prax než pre školu.
+
+| # | Názov | Čo robí | SOŠ |
+|---|---|---|---|
+| 99 | Prúd telom a dotykové napätie | U, odpor tela → prúd a účinok; napätie na kostre pri poruche | ★ |
+| 100 | Vypínací čas podľa siete | TN/TT, koncový/rozvodný obvod, U<sub>0</sub> → dovolený čas (tab. 41.1 STN 33 2000-4-41) | ★ |
+| 101 | Z<sub>s</sub> pre poistku gG | I<sub>a</sub> z charakteristiky pre 0,4 s / 5 s → Z<sub>s max</sub> (dopĺňa č. 7 pre ističe) | ★ |
+| 102 | Teplotná korekcia Z<sub>s</sub> | nameraná za studena × 1,5 (pravidlo 2/3) → vyhovuje / nevyhovuje | ★ |
+| 103 | Z<sub>s</sub> s neistotou prístroja | ±(x % + n digitov) → najnepriaznivejšia hodnota a posudok | ★ |
+| 104 | Skratový prúd z impedancie | I<sub>k</sub> = U<sub>0</sub>/Z<sub>s</sub> ≥ I<sub>a</sub> | ★ |
+| 105 | Sieť TT: podmienka uzemnenia | R<sub>A</sub> × I<sub>Δn</sub> ≤ 50 V | ★ |
+| 106 | Prierez PE a pospájania | prierez fázy → najmenší PE; hlavné pospájanie (½ najväčšieho PE, min. 6 mm² Cu) | ★ |
+| 107 | Doplnkové pospájanie | R ≤ 50 V / I<sub>a</sub> (napr. kúpeľňa) | ★ |
+| 108 | Spojitosť PE: očakávaný odpor | ρ, dĺžka, prierez → R, porovnanie s nameraným | ★ |
+| 109 | Izolačný odpor viacerých obvodov naraz | paralelné obvody → čo ukáže prístroj, či vyhovuje limit | ★ |
+| 110 | Vyhodnotenie skúšky chrániča | I<sub>Δ</sub> v rozsahu 0,5–1 × I<sub>Δn</sub>; čas ≤ 300 ms pri I<sub>Δn</sub>, ≤ 40 ms pri 5 × I<sub>Δn</sub> (typ A, AC, S) | ★ |
+| 111 | Uzemňovač metódou 62 % | vzdialenosť prúdovej sondy → poloha napäťovej sondy | ★ |
+| 112 | Trend uzemnenia zvodov bleskozvodu | porovnanie s minulou revíziou, upozornenie na náhly nárast | ☆ |
+| 113 | **Kvíz s vysvetlením** | otázky s možnosťami A–D a vysvetleným výpočtom (20 otázok z e-booku ako začiatok), neskôr kvíz ku každej kalkulačke | ★ |
+| 114 | Kontrolné zoznamy revízneho technika (30) | byt, rodinný dom, rozvádzače, kúpeľňa, stavenisko, bleskozvod, FV, nabíjacia stanica… | ☆ |
+
+> Č. 114 a časť výpočtov 99–112 by sa hodili aj do tvojej aplikácie na revízne správy. Rozhodni, či ich chceš v oboch appkách, alebo len v jednej.
 
 ## Príloha: všetkých 225 kalkulačiek z elektrolab.eu
 Kategórie Audio, VF a Anténna technika sú pre SOŠ elektro skôr okrajové (rádioamatéri, audio nadšenci).
