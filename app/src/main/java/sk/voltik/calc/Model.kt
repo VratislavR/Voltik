@@ -12,9 +12,10 @@ data class Field(
     val options: List<String>? = null,
     val text: Boolean = false,
     val hint: String = "",
+    val swatches: List<Pair<Long, String>>? = null, // (ARGB farba, popis) pre každú možnosť → vizuálny výber farebného kódu
 )
 
-data class Output(val label: String, val value: String, val main: Boolean = false)
+data class Output(val label: String, val value: String, val main: Boolean = false, val key: String? = null) // key = id dlaždice v schéme
 
 data class Result(
     val outputs: List<Output>,
@@ -35,7 +36,7 @@ class Values(private val numbers: Map<String, Double?>, private val texts: Map<S
         num(id).also { if (it <= 0) throw CalcException("$label musí byť väčšie ako 0.") }
 }
 
-class Mode(val label: String, val fields: List<Field>, val solve: (Values) -> Result)
+class Mode(val label: String, val fields: List<Field>, val schematic: Schematic? = null, val solve: (Values) -> Result)
 
 class Calculator(
     val id: String,
@@ -54,5 +55,5 @@ fun plain(v: Double, unit: String = "", digits: Int = 4) = Num.plain(v, unit, di
 
 fun calc(
     id: String, title: String, description: String, formula: String, keywords: String = "",
-    fields: List<Field>, solve: (Values) -> Result,
-) = Calculator(id, title, description, formula, listOf(Mode("", fields, solve)), keywords)
+    fields: List<Field>, schematic: Schematic? = null, solve: (Values) -> Result,
+) = Calculator(id, title, description, formula, listOf(Mode("", fields, schematic, solve)), keywords)

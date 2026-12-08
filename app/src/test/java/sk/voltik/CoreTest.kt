@@ -139,6 +139,15 @@ class ContentTest {
         assertEquals(44, Quiz.all.sumOf { it.questions.size })
     }
 
+    @Test fun schematicTilesPointToFieldsOrOutputs() {
+        val src = File("src/main/java/sk/voltik/calc/Basics.kt").readText()
+        sk.voltik.calc.Basics.all.flatMap { it.modes }.forEach { m ->
+            m.schematic?.tiles?.forEach { t ->
+                assertTrue("${m.label}: ${t.id}", m.fields.any { it.id == t.id } || src.contains("\"${t.id}\")"))
+            }
+        }
+    }
+
     @Test fun tahakHasChapters() {
         val md = File("src/main/assets/tahak.md").readText()
         val chapters = Markdown.chapters(md)

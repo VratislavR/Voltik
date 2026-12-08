@@ -9,11 +9,21 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Calculate
+import androidx.compose.material.icons.filled.ElectricBolt
+import androidx.compose.material.icons.filled.ElectricalServices
+import androidx.compose.material.icons.filled.HealthAndSafety
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Quiz
 import androidx.compose.material.icons.filled.Search
@@ -29,6 +39,7 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -158,9 +169,28 @@ private fun SectionHeader(text: String) {
     )
 }
 
+private fun groupIcon(group: String): ImageVector = when (group) {
+    "Základy obvodov" -> Icons.Filled.ElectricBolt
+    "Elektroinštalácie" -> Icons.Filled.ElectricalServices
+    "Meranie súčiastok multimetrom" -> Icons.Filled.Memory
+    "Poruchy elektroinštalácie" -> Icons.Filled.Build
+    "Kódy a dekódery" -> Icons.Filled.Palette
+    "Ťahák" -> Icons.AutoMirrored.Filled.MenuBook
+    "Bezpečnosť" -> Icons.Filled.HealthAndSafety
+    "Testy" -> Icons.Filled.Quiz
+    else -> Icons.Filled.TableChart
+}
+
 @Composable
 private fun ItemRow(item: Item, favorite: Boolean, store: Store, open: (String) -> Unit, showTab: Boolean = false) {
     ListItem(
+        leadingContent = {
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(40.dp)) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(groupIcon(item.group), contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                }
+            }
+        },
         headlineContent = { Text(item.title) },
         supportingContent = { Text(if (showTab) "${stringResource(item.tab.label)} · ${item.subtitle}" else item.subtitle) },
         trailingContent = { FavoriteButton(favorite) { store.toggleFavorite(item.id) } },

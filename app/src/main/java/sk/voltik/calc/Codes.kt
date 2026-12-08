@@ -16,12 +16,21 @@ object Codes {
         "sivá" to "±0,05 %", "zlatá" to "±5 %", "strieborná" to "±10 %", "bez pásu" to "±20 %")
     private val tcr = listOf("hnedá" to "100 ppm/K", "červená" to "50 ppm/K", "oranžová" to "15 ppm/K", "žltá" to "25 ppm/K", "modrá" to "10 ppm/K", "fialová" to "5 ppm/K")
 
+    /** Farby pásov (ARGB) na kreslenie rezistora a výber farieb. „bez pásu“ je priehľadná. */
+    val colorArgb = mapOf(
+        "čierna" to 0xFF000000, "hnedá" to 0xFF7B3F00, "červená" to 0xFFD32F2F, "oranžová" to 0xFFF57C00, "žltá" to 0xFFFDD835,
+        "zelená" to 0xFF388E3C, "modrá" to 0xFF1976D2, "fialová" to 0xFF7B1FA2, "sivá" to 0xFF9E9E9E, "biela" to 0xFFFFFFFF,
+        "zlatá" to 0xFFC9A227, "strieborná" to 0xFFC0C0C0, "bez pásu" to 0x00000000,
+    )
+    private fun swatches(names: List<String>, captions: List<String>) = names.zip(captions) { n, c -> colorArgb.getValue(n) to c }
+    private val multiplierCaptions = listOf("×1", "×10", "×100", "×1k", "×10k", "×100k", "×1M", "×10M", "×100M", "×1G", "×0,1", "×0,01")
+
     private fun bandMode(label: String, digits: Int, withTcr: Boolean, unit: String, scale: Double, tolDefault: String) = Mode(
         label,
-        (1..digits).map { Field("d$it", "$it. pás (číslica)", options = colors, default = if (it == 1) "1" else "0") } +
-            Field("m", "Násobiteľ", options = multipliers.map { it.first }, default = "2") +
-            Field("t", "Tolerancia", options = tolerances.map { it.first }, default = tolDefault) +
-            (if (withTcr) listOf(Field("k", "Teplotný koeficient", options = tcr.map { it.first })) else emptyList()),
+        (1..digits).map { Field("d$it", "$it. pás (číslica)", options = colors, default = if (it == 1) "1" else "0", swatches = swatches(colors, colors.indices.map { it.toString() })) } +
+            Field("m", "Násobiteľ", options = multipliers.map { it.first }, default = "2", swatches = swatches(multipliers.map { it.first }, multiplierCaptions)) +
+            Field("t", "Tolerancia", options = tolerances.map { it.first }, default = tolDefault, swatches = swatches(tolerances.map { it.first }, tolerances.map { it.second.removePrefix("±") })) +
+            (if (withTcr) listOf(Field("k", "Teplotný koeficient", options = tcr.map { it.first }, swatches = swatches(tcr.map { it.first }, tcr.map { it.second.removeSuffix("/K") }))) else emptyList()),
     ) { v ->
         val digitsValue = (1..digits).fold(0) { acc, i -> acc * 10 + v.choice("d$i") }
         val exp = multipliers[v.choice("m")].second

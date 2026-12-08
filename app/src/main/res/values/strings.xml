@@ -21,6 +21,12 @@
     <string name="optional">nepovinné</string>
     <string name="invalid_number">Neplatné číslo. Príklady: 4,7 · 4k7 · 100n · 2,2M</string>
     <string name="input_hint">Môžeš písať s predponou: p, n, u (µ), m, k, M, G. Napríklad 4k7 = 4 700.</string>
+    <string name="schematic_hint">Ťukni na hodnotu v schéme a zadaj ju. Modré sú zadané, svetlé vypočítané.</string>
+    <string name="not_set">nezadané</string>
+    <string name="edit_value">upraviť hodnotu</string>
+    <string name="ok">OK</string>
+    <string name="clear">Vymazať</string>
+    <string name="cancel">Zrušiť</string>
     <string name="fill_values">Zadaj hodnoty a výsledok sa zobrazí hneď.</string>
     <string name="results">Výsledok</string>
     <string name="steps_show">Zobraziť postup výpočtu</string>

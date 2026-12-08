@@ -42,6 +42,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
@@ -74,6 +75,7 @@ fun CalculatorScreen(calc: Calculator) {
     // Kľúč „režim/pole“, aby si každý režim pamätal svoje hodnoty aj po otočení displeja.
     var values by rememberSaveable(calc.id) { mutableStateOf<Map<String, String>>(hashMapOf()) }
     val mode = calc.modes[modeIndex]
+    var editing by remember(calc.id, modeIndex) { mutableStateOf<Field?>(null) }
     fun valueOf(f: Field) = values["$modeIndex/${f.id}"] ?: initial(f)
 
     val invalid = mode.fields.filter { f -> f.options == null && !f.text && valueOf(f).isNotBlank() && Num.parse(valueOf(f), f.unit) == null }.map { it.id }.toSet()
@@ -111,8 +113,30 @@ fun CalculatorScreen(calc: Calculator) {
                 }
             }
         }
-        mode.fields.forEach { f ->
-            val set: (String) -> Unit = { v -> values = values + ("$modeIndex/${f.id}" to v) }
+        fun set(f: Field, v: String) { values = values + ("$modeIndex/${f.id}" to v) }
+        // Pri veľkom písme sa schéma a farebné stĺpce nezmestia, vtedy ostanú klasické polia.
+        val big = LocalDensity.current.fontScale > 1.3f
+        val schematic = mode.schematic.takeIf { !big }
+        val swatchFields = mode.fields.takeIf { !big && it.isNotEmpty() && it.all { f -> f.swatches != null } }
+        val tileIds = schematic?.tiles?.map { it.id }.orEmpty().toSet()
+        if (schematic != null) {
+            val outputs = (outcome as? Outcome.Ok)?.result?.outputs.orEmpty()
+            SchematicPanel(schematic, state = { t ->
+                val f = mode.fields.find { it.id == t.id }
+                val o = outputs.find { it.key == t.id }
+                when {
+                    f != null && valueOf(f).isNotBlank() -> TileState(t.label, if (f.unit.isEmpty()) valueOf(f) else "${valueOf(f)} ${f.unit}", TileKind.INPUT, f)
+                    o != null -> TileState(t.label, o.value, TileKind.COMPUTED, f)
+                    else -> TileState(t.label, "?", TileKind.EMPTY, f)
+                }
+            }, onEdit = { editing = it })
+            Text(stringResource(R.string.schematic_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        if (swatchFields != null) ColorCodePicker(swatchFields, selected = { valueOf(it).toIntOrNull() ?: 0 }, onSelect = { f, i -> set(f, i.toString()) },
+            value = (outcome as? Outcome.Ok)?.result?.outputs?.filter { it.main }?.joinToString(" · ") { it.value })
+        editing?.let { f -> EditValueDialog(f, valueOf(f), onDone = { set(f, it); editing = null }, onDismiss = { editing = null }) }
+        mode.fields.filter { it.id !in tileIds && swatchFields == null }.forEach { f ->
+            val set: (String) -> Unit = { v -> set(f, v) }
             if (f.options != null) ChoiceField(f, valueOf(f).toIntOrNull() ?: 0) { set(it.toString()) }
             else OutlinedTextField(
                 value = valueOf(f), onValueChange = set, singleLine = true,
@@ -131,7 +155,7 @@ fun CalculatorScreen(calc: Calculator) {
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        if (mode.fields.any { it.options == null && !it.text }) {
+        if (schematic == null && mode.fields.any { it.options == null && !it.text }) {
             Text(stringResource(R.string.input_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         ResultCard(calc, outcome, mode.fields.filter { valueOf(it).isNotBlank() }.map { f ->

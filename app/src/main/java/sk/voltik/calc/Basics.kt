@@ -24,6 +24,7 @@ object Basics {
             Field("U", "Napätie U", "V", optional = true), Field("I", "Prúd I", "A", optional = true),
             Field("R", "Odpor R", "Ω", optional = true), Field("P", "Výkon P", "W", optional = true),
         ),
+        Schematics.ohm,
     ) { v ->
         val (u0, i0, r0, p0) = listOf(v.opt("U"), v.opt("I"), v.opt("R"), v.opt("P"))
         if (listOfNotNull(u0, i0, r0, p0).size != 2) throw CalcException("Zadaj presne dve hodnoty, ostatné nechaj prázdne.")
@@ -45,8 +46,8 @@ object Basics {
                 s += step("U = √(P · R)", "√(${eng(p, "W")} · ${eng(r, "Ω")})", eng(u, "V")); s += step("I = √(P / R)", "√(${eng(p, "W")} / ${eng(r, "Ω")})", eng(i, "A")) }
         }
         Result(
-            listOf(Output("Napätie U", eng(u, "V"), u0 == null), Output("Prúd I", eng(i, "A"), i0 == null),
-                Output("Odpor R", eng(r, "Ω"), r0 == null), Output("Výkon P", eng(p, "W"), p0 == null)) + nearestE(r),
+            listOf(Output("Napätie U", eng(u, "V"), u0 == null, "U"), Output("Prúd I", eng(i, "A"), i0 == null, "I"),
+                Output("Odpor R", eng(r, "Ω"), r0 == null, "R"), Output("Výkon P", eng(p, "W"), p0 == null, "P")) + nearestE(r),
             s,
         )
     }
@@ -75,9 +76,10 @@ object Basics {
     )
 
     /** Sériové/paralelné spájanie: pri R a L sa sériovo sčítava, pri C paralelne. */
-    private fun combo(id: String, title: String, sym: String, unit: String, sumInSeries: Boolean, keywords: String): Calculator {
+    private fun combo(id: String, title: String, sym: String, unit: String, symbol: Symbol, sumInSeries: Boolean, keywords: String): Calculator {
         val fields = (1..4).map { Field("x$it", "$sym$it", unit, optional = it > 2) }
-        fun mode(series: Boolean) = Mode(if (series) "Sériovo" else "Paralelne", fields) { v ->
+        fun mode(series: Boolean) = Mode(if (series) "Sériovo" else "Paralelne", fields,
+            if (series) Schematics.series(symbol, sym) else Schematics.parallel(symbol, sym)) { v ->
             val xs = (1..4).mapNotNull { v.opt("x$it") }
             requirePositive(*xs.toTypedArray())
             val sum = series == sumInSeries
@@ -85,7 +87,7 @@ object Basics {
             val f = if (sum) "$sym = " + xs.indices.joinToString(" + ") { "$sym${it + 1}" }
             else "1/$sym = " + xs.indices.joinToString(" + ") { "1/$sym${it + 1}" }
             val subst = if (sum) xs.joinToString(" + ") { eng(it, unit) } else xs.joinToString(" + ") { "1/${eng(it, unit)}" }
-            Result(listOf(Output("Výsledná hodnota $sym", eng(total, unit), true)), listOf(step(f, subst, "$sym = ${eng(total, unit)}")))
+            Result(listOf(Output("Výsledná hodnota $sym", eng(total, unit), true, "total")), listOf(step(f, subst, "$sym = ${eng(total, unit)}")))
         }
         return Calculator(id, title, "Zadaj 2 až 4 hodnoty.", if (sumInSeries) "sériovo: súčet · paralelne: súčet prevrátených hodnôt"
         else "paralelne: súčet · sériovo: súčet prevrátených hodnôt", listOf(mode(true), mode(false)), keywords)
@@ -108,15 +110,15 @@ object Basics {
         Result(out, notes = listOf("Chyba je odchýlka od požadovanej hodnoty, bez tolerancie rezistorov."))
     }
 
-    val resistors = combo("rezistory", "Rezistory sériovo a paralelne", "R", "Ω", true, "rezistor sériovo paralelne kombinácia rad e návrh")
+    val resistors = combo("rezistory", "Rezistory sériovo a paralelne", "R", "Ω", Symbol.RESISTOR, true, "rezistor sériovo paralelne kombinácia rad e návrh")
         .let { Calculator(it.id, it.title, it.description, it.formula, it.modes + designFromE, it.keywords) }
-    val capacitors = combo("kondenzatory", "Kondenzátory sériovo a paralelne", "C", "F", false, "kondenzátor kapacita sériovo paralelne")
-    val inductors = combo("cievky", "Cievky sériovo a paralelne", "L", "H", true, "cievka indukčnosť sériovo paralelne")
+    val capacitors = combo("kondenzatory", "Kondenzátory sériovo a paralelne", "C", "F", Symbol.CAPACITOR, false, "kondenzátor kapacita sériovo paralelne")
+    val inductors = combo("cievky", "Cievky sériovo a paralelne", "L", "H", Symbol.INDUCTOR, true, "cievka indukčnosť sériovo paralelne")
 
     val divider = Calculator(
         "delic", "Delič napätia", "Nezaťažený aj zaťažený delič; návrh R2 z radu E24.", "U₂ = U · R2 / (R1 + R2)", listOf(
             Mode("Výstupné napätie", listOf(Field("U", "Vstupné napätie U", "V"), Field("R1", "R1", "Ω"), Field("R2", "R2", "Ω"),
-                Field("RL", "Záťaž RL", "Ω", optional = true, hint = "Nechaj prázdne pre nezaťažený delič"))) { v ->
+                Field("RL", "Záťaž RL", "Ω", optional = true, hint = "Nechaj prázdne pre nezaťažený delič")), Schematics.divider(true)) { v ->
                 val u = v.positive("U", "Napätie"); val r1 = v.positive("R1"); val r2 = v.positive("R2"); val rl = v.opt("RL")
                 requirePositive(rl)
                 val s = mutableListOf<String>()
@@ -124,14 +126,14 @@ object Basics {
                 val u2 = u * r2e / (r1 + r2e); val i = u / (r1 + r2e)
                 s += step("U₂ = U · R2 / (R1 + R2)", "${eng(u, "V")} · ${eng(r2e, "Ω")} / (${eng(r1, "Ω")} + ${eng(r2e, "Ω")})", eng(u2, "V"))
                 s += step("I = U / (R1 + R2)", "${eng(u, "V")} / ${eng(r1 + r2e, "Ω")}", eng(i, "A"))
-                Result(listOf(Output("Výstupné napätie U₂", eng(u2, "V"), true), Output("Prúd deličom I", eng(i, "A")),
+                Result(listOf(Output("Výstupné napätie U₂", eng(u2, "V"), true, "U2"), Output("Prúd deličom I", eng(i, "A")),
                     Output("Výkon na R1", eng(i * i * r1, "W")), Output("Výkon na R2", eng((u2 * u2) / r2, "W"))), s)
             },
-            Mode("Návrh R2", listOf(Field("U", "Vstupné napätie U", "V"), Field("U2", "Požadované U₂", "V"), Field("R1", "R1", "Ω"))) { v ->
+            Mode("Návrh R2", listOf(Field("U", "Vstupné napätie U", "V"), Field("U2", "Požadované U₂", "V"), Field("R1", "R1", "Ω")), Schematics.divider(false)) { v ->
                 val u = v.positive("U", "Napätie"); val u2 = v.positive("U2", "U₂"); val r1 = v.positive("R1")
                 if (u2 >= u) throw CalcException("U₂ musí byť menšie ako U.")
                 val r2 = r1 * u2 / (u - u2); val e = ESeries.nearest(r2, "E24"); val real = u * e / (r1 + e)
-                Result(listOf(Output("R2 presne", eng(r2, "Ω"), true), Output("R2 z radu E24", eng(e, "Ω")), Output("U₂ s rezistorom E24", eng(real, "V"))),
+                Result(listOf(Output("R2 presne", eng(r2, "Ω"), true, "R2"), Output("R2 z radu E24", eng(e, "Ω")), Output("U₂ s rezistorom E24", eng(real, "V"))),
                     listOf(step("R2 = R1 · U₂ / (U − U₂)", "${eng(r1, "Ω")} · ${eng(u2, "V")} / (${eng(u, "V")} − ${eng(u2, "V")})", eng(r2, "Ω"))))
             },
         ), "delič napätia potenciometer zaťažený",
@@ -140,10 +142,11 @@ object Basics {
     val currentDivider = calc(
         "delic-prudu", "Delič prúdu", "Rozdelenie prúdu do dvoch paralelných vetiev.", "I₁ = I · R2 / (R1 + R2)", "delič prúdu paralelne vetvy",
         listOf(Field("I", "Celkový prúd I", "A"), Field("R1", "R1", "Ω"), Field("R2", "R2", "Ω")),
+        Schematics.currentDivider,
     ) { v ->
         val i = v.positive("I", "Prúd"); val r1 = v.positive("R1"); val r2 = v.positive("R2")
         val i1 = i * r2 / (r1 + r2); val i2 = i * r1 / (r1 + r2)
-        Result(listOf(Output("Prúd I₁ (cez R1)", eng(i1, "A"), true), Output("Prúd I₂ (cez R2)", eng(i2, "A"), true)),
+        Result(listOf(Output("Prúd I₁ (cez R1)", eng(i1, "A"), true, "I1"), Output("Prúd I₂ (cez R2)", eng(i2, "A"), true, "I2")),
             listOf(step("I₁ = I · R2 / (R1 + R2)", "${eng(i, "A")} · ${eng(r2, "Ω")} / ${eng(r1 + r2, "Ω")}", eng(i1, "A")),
                 step("I₂ = I · R1 / (R1 + R2)", "${eng(i, "A")} · ${eng(r1, "Ω")} / ${eng(r1 + r2, "Ω")}", eng(i2, "A"))))
     }
@@ -164,10 +167,11 @@ object Basics {
     val source = calc(
         "zdroj", "Skutočný zdroj napätia", "Svorkové napätie, skratový prúd a prispôsobenie záťaže.", "U = U₀ − Rᵢ · I", "zdroj vnútorný odpor svorkové napätie skrat prispôsobenie",
         listOf(Field("U0", "Napätie naprázdno U₀", "V"), Field("Ri", "Vnútorný odpor Rᵢ", "Ω"), Field("RL", "Záťaž Rz", "Ω")),
+        Schematics.source,
     ) { v ->
         val u0 = v.positive("U0", "U₀"); val ri = v.positive("Ri", "Rᵢ"); val rl = v.positive("RL", "Rz")
         val i = u0 / (ri + rl); val u = u0 - ri * i
-        Result(listOf(Output("Prúd I", eng(i, "A"), true), Output("Svorkové napätie U", eng(u, "V"), true),
+        Result(listOf(Output("Prúd I", eng(i, "A"), true, "I"), Output("Svorkové napätie U", eng(u, "V"), true, "U"),
             Output("Výkon v záťaži", eng(i * i * rl, "W")), Output("Účinnosť", Num.percent(rl / (ri + rl) * 100)),
             Output("Skratový prúd Iₖ", eng(u0 / ri, "A")), Output("Max. výkon (Rz = Rᵢ)", eng(u0 * u0 / (4 * ri), "W"))),
             listOf(step("I = U₀ / (Rᵢ + Rz)", "${eng(u0, "V")} / (${eng(ri, "Ω")} + ${eng(rl, "Ω")})", eng(i, "A")),
@@ -177,16 +181,16 @@ object Basics {
 
     val bridge = Calculator(
         "mostik", "Wheatstonov mostík", "Ľavá vetva R1 (hore) a R2 (dole), pravá vetva R3 (hore) a Rx/R4 (dole).", "R1 / R2 = R3 / Rx", listOf(
-            Mode("Vyvážený mostík", listOf(Field("R1", "R1", "Ω"), Field("R2", "R2", "Ω"), Field("R3", "R3", "Ω"))) { v ->
+            Mode("Vyvážený mostík", listOf(Field("R1", "R1", "Ω"), Field("R2", "R2", "Ω"), Field("R3", "R3", "Ω")), Schematics.bridge(false)) { v ->
                 val r1 = v.positive("R1"); val r2 = v.positive("R2"); val r3 = v.positive("R3"); val rx = r2 * r3 / r1
-                Result(listOf(Output("Neznámy odpor Rx", eng(rx, "Ω"), true)),
+                Result(listOf(Output("Neznámy odpor Rx", eng(rx, "Ω"), true, "Rx")),
                     listOf(step("Rx = R2 · R3 / R1", "${eng(r2, "Ω")} · ${eng(r3, "Ω")} / ${eng(r1, "Ω")}", eng(rx, "Ω"))))
             },
             Mode("Napätie v diagonále", listOf(Field("U", "Napájacie napätie U", "V"), Field("R1", "R1", "Ω"), Field("R2", "R2", "Ω"),
-                Field("R3", "R3", "Ω"), Field("R4", "R4", "Ω"))) { v ->
+                Field("R3", "R3", "Ω"), Field("R4", "R4", "Ω")), Schematics.bridge(true)) { v ->
                 val u = v.positive("U", "Napätie"); val r1 = v.positive("R1"); val r2 = v.positive("R2"); val r3 = v.positive("R3"); val r4 = v.positive("R4")
                 val ud = u * (r2 / (r1 + r2) - r4 / (r3 + r4))
-                Result(listOf(Output("Napätie v diagonále U_AB", eng(ud, "V"), true)),
+                Result(listOf(Output("Napätie v diagonále U_AB", eng(ud, "V"), true, "UAB")),
                     listOf(step("U_AB = U · (R2/(R1+R2) − R4/(R3+R4))", "${eng(u, "V")} · (${plain(r2 / (r1 + r2))} − ${plain(r4 / (r3 + r4))})", eng(ud, "V"))),
                     notes = listOf("Pri U_AB = 0 je mostík vyvážený."))
             },

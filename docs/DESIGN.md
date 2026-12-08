@@ -34,5 +34,11 @@ Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol p
 - Nadpisy sekcií sú označené ako `heading()`. Výsledok a verdikt sú `liveRegion`, TalkBack ich prečíta po zmene.
 - Pri 200 % písme sa popisky dolnej lišty zmenšujú (`autoSize`) a nelámu sa. Overené náhľadom `docs/screenshots/05-velke-pismo.png`.
 
+## Schémy a farebný kód
+- Schéma je dáta (`calc/Schematic.kt`), kreslí ju `ui/SchematicView.kt` farbou `onSurface`; značky podľa STN EN 60617 (rezistor ako obdĺžnik).
+- Dlaždice: zadaná hodnota = `primary`, vypočítaná = `secondaryContainer`, nezadaná = obrys a „?“. Ťuknutie otvorí dialóg s rovnakou kontrolou čísla ako textové pole.
+- Farebné stĺpce: 48 dp vysoké, text čierny alebo biely podľa vyššieho kontrastu, vybraná farba má 3 dp rámik `primary`, rola RadioButton.
+- Pri písme nad 130 % sa schéma aj farebné stĺpce nahradia klasickými poľami, aby sa nič neprekrývalo.
+
 ## Náhľady
 `docs/screenshots/` generuje `ScreenshotTest` (Robolectric, 360 × 800 dp) pri `gradlew testDebugUnitTest`.

@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -49,11 +51,35 @@ class ScreenshotTest {
 
     @Test fun ohm() {
         shoot("02-ohmov-zakon") { DetailScaffold(Basics.ohm.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { CalculatorScreen(Basics.ohm) } } }
-        rule.onNodeWithText("Napätie U (nepovinné)").performTextInput("12")
-        rule.onNodeWithText("Odpor R (nepovinné)").performTextInput("4k7")
+        enter("U: nezadané", "12")
+        enter("R: nezadané", "4k7")
         rule.onNodeWithText("Zobraziť postup výpočtu").performClick()
         rule.waitForIdle()
         File("../docs/screenshots/02-ohmov-zakon.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    // Blikajúci kurzor v dialógu by test nikdy nenechal „ustáliť sa“, preto hodiny posúvame ručne.
+    private fun enter(tile: String, value: String) {
+        rule.mainClock.autoAdvance = false
+        rule.onNodeWithContentDescription(tile).performClick()
+        repeat(5) { rule.mainClock.advanceTimeByFrame(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        rule.onNode(hasSetTextAction()).performTextInput(value)
+        repeat(5) { rule.mainClock.advanceTimeByFrame(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        rule.onNodeWithText("OK").performClick()
+        repeat(5) { rule.mainClock.advanceTimeByFrame(); org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle() }
+        rule.mainClock.autoAdvance = true
+    }
+
+    @Test fun colorCode() = shoot("08-farebny-kod") {
+        DetailScaffold(sk.voltik.calc.Codes.resistorColors.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { CalculatorScreen(sk.voltik.calc.Codes.resistorColors) } }
+    }
+
+    @Test fun divider() {
+        val c = Basics.all.first { it.modes.any { m -> m.schematic != null && m.fields.any { f -> f.id == "RL" } } }
+        shoot("09-delic") { DetailScaffold(c.title, false, {}, {}) { p -> androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(p)) { CalculatorScreen(c) } } }
+        enter("U: nezadané", "24"); enter("R1: nezadané", "10k"); enter("R2: nezadané", "4k7")
+        rule.waitForIdle()
+        File("../docs/screenshots/09-delic.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test fun dark() = shoot("03-ubytok-tmava", dark = true) {
