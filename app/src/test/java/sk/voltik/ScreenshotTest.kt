@@ -28,6 +28,7 @@ import sk.voltik.ui.MapScreen
 import sk.voltik.ui.VoltikApp
 import sk.voltik.ui.theme.VoltikTheme
 import java.io.File
+import androidx.compose.ui.unit.dp
 
 /** Náhľady hlavných obrazoviek (docs/screenshots). Zároveň overujú, že sa obrazovky vykreslia bez pádu. */
 @RunWith(RobolectricTestRunner::class)
@@ -98,6 +99,17 @@ class ScreenshotTest {
         rule.waitForIdle()
         File("../docs/screenshots/11-filter.png").outputStream().use { rule.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
+
+    @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+    @Test fun icons() = shoot("12-ikony") {
+        androidx.compose.material3.Surface {
+            androidx.compose.foundation.layout.FlowRow(androidx.compose.ui.Modifier.padding(sk.voltik.ui.theme.Spacing.m), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(sk.voltik.ui.theme.Spacing.s), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(sk.voltik.ui.theme.Spacing.s)) {
+                sk.voltik.ui.Art.entries.forEach { sk.voltik.ui.ArtIcon(it, 56.dp) }
+            }
+        }
+    }
+
+    @Test fun darkHome() = shoot("13-zoznam-tmava", dark = true) { VoltikApp(catalog(), store()) }
 
     @Test fun dark() = shoot("03-ubytok-tmava", dark = true) {
         DetailScaffold("Úbytok napätia na vedení", true, {}, {}) { CalculatorScreen(sk.voltik.calc.Installations.voltageDrop) }

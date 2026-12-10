@@ -1,5 +1,12 @@
 # Zmeny
 
+## [0.4.0] - 2026-12-10
+### Zmenené
+- Farebné ilustrácie pri každej položke (vlastná vektorová kresba): rezistory s pásmi, SMD, kondenzátory, cievka, LED, čipy, LM317, chladič, batéria, plošný spoj, istič, zásuvka, motor, multimeter a ďalšie.
+- Moderný zoznam: položky v zaoblených skupinových kartách, hľadanie ako zaoblené pole, väčšie ikony.
+- Interaktivita: medzi záložkami sa dá prechádzať potiahnutím prstom, detail sa vysúva sprava, riadok sa pri stlačení jemne zmenší, dlaždice v schéme plynulo menia farbu, nový výsledok sa vymení animáciou, postup výpočtu sa rozbalí.
+- Animácie rešpektujú systémové nastavenie rýchlosti animácií (aj ich vypnutie).
+
 ## [0.3.0] - 2026-12-08
 ### Pridané
 - 17 nových kalkulačiek (podľa ElectroDocu): reaktancia a rezonancia, filtre RC a RL, nabíjanie a vybíjanie kondenzátora, predradný rezistor pre LED, operačný zosilňovač, LM317, NE555, chladič, výdrž batérie, vzduchová cievka, šírka cesty na DPS, frekvencia a vlnová dĺžka, A/D prevodník, decibely, Pt100, prúdová slučka 4–20 mA, efektívna hodnota.

@@ -97,11 +97,14 @@ fun SchematicPanel(schematic: Schematic, state: (Tile) -> TileState, onEdit: (Fi
 @Composable
 private fun ValueTile(s: TileState, onEdit: (Field) -> Unit) {
     val c = MaterialTheme.colorScheme
-    val (container, content) = when (s.kind) {
+    val (containerTarget, contentTarget) = when (s.kind) {
         TileKind.INPUT -> c.primary to c.onPrimary
         TileKind.COMPUTED -> c.secondaryContainer to c.onSecondaryContainer
         TileKind.EMPTY -> c.surfaceContainerLowest to c.onSurfaceVariant
     }
+    // Dlaždica plynulo prefarbí, keď sa z nezadanej stane zadaná alebo vypočítaná.
+    val container by androidx.compose.animation.animateColorAsState(containerTarget, label = "dlazdica")
+    val content by androidx.compose.animation.animateColorAsState(contentTarget, label = "dlazdica-text")
     val editLabel = stringResource(R.string.edit_value)
     val description = "${s.label}: ${if (s.kind == TileKind.EMPTY) stringResource(R.string.not_set) else s.value}"
     val border = if (s.kind == TileKind.EMPTY || s.field == null) BorderStroke(1.dp, c.outline) else null

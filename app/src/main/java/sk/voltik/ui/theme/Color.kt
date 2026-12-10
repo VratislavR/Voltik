@@ -3,6 +3,7 @@ package sk.voltik.ui.theme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 
 // Farby podľa tlačeného ťaháka: kráľovská modrá + limetková, svetlomodré rámčeky vzorcov. Odôvodnenie v docs/DESIGN.md.
 val VoltikLight = lightColorScheme(
@@ -40,3 +41,7 @@ val VoltikDark = darkColorScheme(
     surfaceContainer = Color(0xFF1E1F25), surfaceContainerHigh = Color(0xFF292A2F),
     surfaceContainerHighest = Color(0xFF34343A),
 )
+
+/** Podklad farebných ilustrácií: svetlý aj v tmavej téme, aby čierne čipy a káble ostali viditeľné. */
+val androidx.compose.material3.ColorScheme.artTile: Color
+    get() = if (surface.luminance() < 0.5f) Color(0xFFDCE3EE) else surfaceContainer

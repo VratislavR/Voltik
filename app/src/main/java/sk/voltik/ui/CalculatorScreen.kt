@@ -32,6 +32,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedCard
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.togetherWith
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -198,15 +199,20 @@ private fun ResultCard(calc: Calculator, outcome: Outcome, inputs: List<Pair<Str
                     r.outputs.forEach { o ->
                         Column {
                             Text(o.label, style = MaterialTheme.typography.labelLarge)
-                            Text(o.value, style = if (o.main) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyLarge,
-                                fontWeight = if (o.main) FontWeight.SemiBold else FontWeight.Normal)
+                            // Nová hodnota sa vymení krátkym prelínaním, aby bolo vidno, že sa výsledok zmenil.
+                            androidx.compose.animation.AnimatedContent(o.value, transitionSpec = {
+                                (androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically { it / 3 }) togetherWith androidx.compose.animation.fadeOut()
+                            }, label = "vysledok") { value ->
+                                Text(value, style = if (o.main) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyLarge,
+                                    fontWeight = if (o.main) FontWeight.SemiBold else FontWeight.Normal, color = if (o.main) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
+                            }
                         }
                     }
                 }
             }
             if (r.steps.isNotEmpty()) {
                 TextButton(onClick = { showSteps = !showSteps }) { Text(stringResource(if (showSteps) R.string.steps_hide else R.string.steps_show)) }
-                if (showSteps) Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) { r.steps.forEach { Text(it) } } }
+                androidx.compose.animation.AnimatedVisibility(showSteps) { Card(Modifier.fillMaxWidth()) { Column(Modifier.padding(Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.s)) { r.steps.forEach { Text(it) } } } }
             }
             r.notes.forEach { Text("ℹ $it", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             val context = LocalContext.current

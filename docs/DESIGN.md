@@ -46,6 +46,11 @@ Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol p
 - Ikony: súčiastkové kalkulačky kreslia schematickú značku (rovnaký kód ako schémy), ostatné Material ikony (`ui/ItemIcon.kt`).
 - Dolná navigácia zrušená, záložky sú hore aj na tablete.
 
+## Ilustrácie a interakcie (0.4.0)
+- Ikony položiek sú farebné ilustrácie súčiastok kreslené v Compose (`ui/Illustrations.kt`, mriežka 48 × 48), na svetlom podklade `artTile` aj v tmavej téme, aby čierne čipy ostali viditeľné. Sú dekoratívne (názov je vedľa), TalkBack ich neohlasuje. Prehľad: `docs/screenshots/12-ikony.png`.
+- Zoznam: skupinové karty (`surfaceContainerLow`, rádius 16 dp len na okrajoch skupiny), oddeľovač od textu, ikona 48 dp.
+- Pohyb: HorizontalPager medzi záložkami, AnimatedContent pri otvorení detailu (posun o tretinu šírky + prelínanie 160–220 ms), stlačenie riadku mierka 0,97, `animateColorAsState` pri dlaždiciach, výsledky sa menia prelínaním. Compose sám rešpektuje systémovú mierku animácií.
+
 ## Schémy a farebný kód
 - Schéma je dáta (`calc/Schematic.kt`), kreslí ju `ui/SchematicView.kt` farbou `onSurface`; značky podľa STN EN 60617 (rezistor ako obdĺžnik).
 - Dlaždice: zadaná hodnota = `primary`, vypočítaná = `secondaryContainer` (limetková), nezadaná = obrys a „?“. Ťuknutie otvorí dialóg s rovnakou kontrolou čísla ako textové pole.
