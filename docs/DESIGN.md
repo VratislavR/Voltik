@@ -46,6 +46,13 @@ Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol p
 - Ikony: súčiastkové kalkulačky kreslia schematickú značku (rovnaký kód ako schémy), ostatné Material ikony (`ui/ItemIcon.kt`).
 - Dolná navigácia zrušená, záložky sú hore aj na tablete.
 
+## Smer „Bento“ (0.5.0)
+- Vybraný z troch návrhov (A Bento, B Osciloskop, C Ťahák 2.0) na plátne návrhov.
+- Pozadie #F3F5F9, karty biele (`surfaceContainerLowest`), rádius 24 dp (`shapes.large`), menšie prvky 12–16 dp.
+- Písmo: Space Grotesk Medium/Bold pre display, headline a titleLarge (`ui/theme/Type.kt`), text v systémovom písme. Licencia OFL v `assets/licenses/`.
+- Výrazné karty (Pokračuj, výsledok): `hero` = primary v svetlej téme, #16336E v tmavej (biely text), limetkové tlačidlo `secondaryContainer`.
+- Domov: hlavička, hľadanie, karta Pokračuj, dlaždice 2 × 2 + vysoká Kalkulačky, obľúbené ako čipy. Navigácia dole so 4 položkami.
+
 ## Ilustrácie a interakcie (0.4.0)
 - Ikony položiek sú farebné ilustrácie súčiastok kreslené v Compose (`ui/Illustrations.kt`, mriežka 48 × 48), na svetlom podklade `artTile` aj v tmavej téme, aby čierne čipy ostali viditeľné. Sú dekoratívne (názov je vedľa), TalkBack ich neohlasuje. Prehľad: `docs/screenshots/12-ikony.png`.
 - Zoznam: skupinové karty (`surfaceContainerLow`, rádius 16 dp len na okrajoch skupiny), oddeľovač od textu, ikona 48 dp.

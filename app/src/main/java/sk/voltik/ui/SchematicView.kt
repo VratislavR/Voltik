@@ -53,6 +53,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.unit.sp
 import sk.voltik.R
 import sk.voltik.calc.Field
 import sk.voltik.calc.Part
@@ -213,23 +221,24 @@ fun DrawScope.drawSchematic(s: Schematic, u: Float, color: Color) {
     }
 }
 
-/** Farebný kód: nakreslený rezistor s pásmi a stĺpce farieb na výber (ako na papierovej tabuľke). */
+/** Farebný kód (návrh „Bento“): rezistor s hodnotou v karte a pre každý pás riadok farebných kruhov. */
 @Composable
 fun ColorCodePicker(fields: List<Field>, selected: (Field) -> Int, onSelect: (Field, Int) -> Unit, value: String?) {
     val c = MaterialTheme.colorScheme
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.s)) {
-        val bands = fields.map { f -> Color(f.swatches!![selected(f)].first) }
-        Canvas(Modifier.fillMaxWidth().height(64.dp)) { drawResistor(bands, c.surfaceContainerHighest, c.outline) }
-        if (value != null) Text(value, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth())
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-            fields.forEach { f ->
-                Column(Modifier.weight(1f).selectableGroup(), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
-                    Text(f.label.substringBefore(" ("), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center,
-                        minLines = 2, maxLines = 2, modifier = Modifier.fillMaxWidth().semantics { heading() })
-                    f.swatches!!.forEachIndexed { i, (argb, caption) ->
-                        Swatch(Color(argb), caption, f.options!![i], i == selected(f)) { onSelect(f, i) }
-                    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
+        Surface(shape = MaterialTheme.shapes.large, color = c.surfaceContainerLowest, modifier = Modifier.fillMaxWidth()) {
+            Column(Modifier.padding(Spacing.m), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                val bands = fields.map { f -> Color(f.swatches!![selected(f)].first) }
+                Canvas(Modifier.fillMaxWidth().height(84.dp)) { drawResistor(bands, c.outline) }
+                if (value != null) Text(value, style = MaterialTheme.typography.headlineLarge, color = c.primary, textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite })
+            }
+        }
+        fields.forEach { f ->
+            Column(verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
+                Text(f.label, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, modifier = Modifier.semantics { heading() })
+                Row(Modifier.horizontalScroll(rememberScrollState()).selectableGroup().padding(vertical = Spacing.xs), horizontalArrangement = Arrangement.spacedBy(Spacing.s)) {
+                    f.swatches!!.forEachIndexed { i, (argb, caption) -> Swatch(Color(argb), caption, f.options!![i], i == selected(f)) { onSelect(f, i) } }
                 }
             }
         }
@@ -247,37 +256,39 @@ private fun Swatch(color: Color, caption: String, name: String, selected: Boolea
         (l + 0.05f) / 0.05f >= 1.05f / (l + 0.05f) -> Color.Black
         else -> Color.White
     }
+    val ring by androidx.compose.animation.animateColorAsState(if (selected) c.primary else Color.Transparent, label = "vyber")
     Box(
-        Modifier.fillMaxWidth().height(48.dp)
-            .border(if (selected) BorderStroke(3.dp, c.primary) else BorderStroke(1.dp, c.outlineVariant), MaterialTheme.shapes.extraSmall)
-            .padding(if (selected) 3.dp else 1.dp)
-            .background(if (transparent) c.surface else color, MaterialTheme.shapes.extraSmall)
+        Modifier.size(56.dp).border(3.dp, ring, CircleShape).padding(5.dp)
+            .border(1.dp, c.outlineVariant, CircleShape).background(if (transparent) c.surfaceContainerLowest else color, CircleShape)
+            .clip(CircleShape)
             .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
             .semantics { contentDescription = "$name, $caption" },
         contentAlignment = Alignment.Center,
     ) {
-        Text(caption, color = text, style = MaterialTheme.typography.labelMedium,
-            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal, maxLines = 1)
+        Text(caption, color = text, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, maxLines = 1,
+            autoSize = androidx.compose.foundation.text.TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = 13.sp))
     }
 }
 
-private fun DrawScope.drawResistor(bands: List<Color>, body: Color, outline: Color) {
+private fun DrawScope.drawResistor(bands: List<Color>, lead: Color) {
+    // Telo rezistora je súčasť ilustrácie (béžový lak ako na ikonách), preto pevná farba.
+    val body = Color(0xFFE7C98F); val shine = Color(0xFFF2DDB0)
     val cy = size.height / 2
     val bodyW = size.width * 0.6f
     val left = (size.width - bodyW) / 2
-    val bodyH = size.height * 0.8f
-    drawLine(outline, Offset(0f, cy), Offset(size.width, cy), 3.dp.toPx())
-    val corner = CornerRadius(bodyH / 3)
+    val bodyH = size.height * 0.78f
+    drawLine(lead, Offset(0f, cy), Offset(size.width, cy), 5.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+    val corner = CornerRadius(bodyH / 2.4f)
     drawRoundRect(body, Offset(left, cy - bodyH / 2), Size(bodyW, bodyH), corner)
-    drawRoundRect(outline, Offset(left, cy - bodyH / 2), Size(bodyW, bodyH), corner, style = Stroke(1.dp.toPx()))
+    drawRoundRect(shine, Offset(left, cy - bodyH / 2), Size(bodyW, bodyH * 0.32f), CornerRadius(bodyH / 6))
     // Číslice a násobiteľ rovnomerne, posledný pás (tolerancia, TK) oddelený medzerou.
-    val bandW = bodyW / 14
+    val bandW = bodyW / 12
     val n = bands.size
     bands.forEachIndexed { i, color ->
         if (color.alpha == 0f) return@forEachIndexed
         val slot = if (i < n - 1 - (if (n == 6) 1 else 0)) i else i + 1
-        val x = left + bodyW * 0.14f + slot * bandW * 1.7f
+        val x = left + bodyW * 0.14f + slot * bandW * 1.45f
         drawRect(color, Offset(x, cy - bodyH / 2), Size(bandW, bodyH))
-        if (color.luminance() > 0.8f) drawRect(outline, Offset(x, cy - bodyH / 2), Size(bandW, bodyH), style = Stroke(1.dp.toPx()))
+        if (color.luminance() > 0.8f) drawRect(lead, Offset(x, cy - bodyH / 2), Size(bandW, bodyH), style = Stroke(1.dp.toPx()))
     }
 }

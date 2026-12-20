@@ -27,6 +27,43 @@
     <string name="ok">OK</string>
     <string name="clear">Vymazať</string>
     <string name="cancel">Zrušiť</string>
+    <string name="home_subtitle">Elektro pomocník pre SOŠ</string>
+    <string name="nav_home">Domov</string>
+    <string name="continue_label">POKRAČUJ</string>
+    <string name="start_label">ZAČNI TU</string>
+    <string name="open">Otvoriť</string>
+    <string name="favorites_empty">Zatiaľ nemáš obľúbené. Pridáš ich hviezdičkou v kalkulačke, tabuľke alebo mape.</string>
+    <string name="clear_values">Vymazať</string>
+    <plurals name="count_calc">
+        <item quantity="one">%d kalkulačka</item>
+        <item quantity="few">%d kalkulačky</item>
+        <item quantity="many">%d kalkulačky</item>
+        <item quantity="other">%d kalkulačiek</item>
+    </plurals>
+    <plurals name="count_diag">
+        <item quantity="one">%d mapa merania</item>
+        <item quantity="few">%d mapy merania</item>
+        <item quantity="many">%d mapy merania</item>
+        <item quantity="other">%d máp merania</item>
+    </plurals>
+    <plurals name="count_tables">
+        <item quantity="one">%d tabuľka a kód</item>
+        <item quantity="few">%d tabuľky a kódy</item>
+        <item quantity="many">%d tabuľky a kódy</item>
+        <item quantity="other">%d tabuliek a kódov</item>
+    </plurals>
+    <plurals name="count_learn">
+        <item quantity="one">%d kapitola</item>
+        <item quantity="few">%d kapitoly</item>
+        <item quantity="many">%d kapitoly</item>
+        <item quantity="other">%d kapitol</item>
+    </plurals>
+    <plurals name="count_quiz">
+        <item quantity="one">%d otázka</item>
+        <item quantity="few">%d otázky</item>
+        <item quantity="many">%d otázky</item>
+        <item quantity="other">%d otázok</item>
+    </plurals>
     <string name="fill_values">Zadaj hodnoty a výsledok sa zobrazí hneď.</string>
     <string name="results">Výsledok</string>
     <string name="steps_show">Zobraziť postup výpočtu</string>

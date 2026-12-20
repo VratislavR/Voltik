@@ -20,7 +20,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.dp
@@ -52,25 +52,14 @@ fun rich(text: String): AnnotatedString = buildAnnotatedString {
     }
 }
 
-/** Nadpis sekcie ako v tlačenom ťaháku: modrý pás, limetkový štvorček, veľké písmená s rozostupom. */
+/** Nadpis sekcie: tučný Space Grotesk, ako v návrhu „Bento“. */
 @androidx.compose.runtime.Composable
 fun SectionBand(text: String, modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier) {
-    val c = androidx.compose.material3.MaterialTheme.colorScheme
-    androidx.compose.foundation.layout.Row(
-        modifier.fillMaxWidth()
-            .background(c.primary, androidx.compose.material3.MaterialTheme.shapes.extraSmall)
-            .padding(horizontal = Spacing.m, vertical = Spacing.s)
-            // TalkBack číta pôvodný text, nie veľké písmená (tie by mohol hláskovať ako skratku).
-            .clearAndSetSemantics { heading(); contentDescription = text },
-        verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-    ) {
-        androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.size(10.dp).background(c.secondaryContainer))
-        Text(
-            text.uppercase(), color = c.onPrimary, fontWeight = FontWeight.Bold,
-            style = androidx.compose.material3.MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.5.sp),
-            modifier = androidx.compose.ui.Modifier.padding(start = Spacing.s),
-        )
-    }
+    Text(
+        text, style = androidx.compose.material3.MaterialTheme.typography.titleLarge,
+        color = androidx.compose.material3.MaterialTheme.colorScheme.onSurface,
+        modifier = modifier.fillMaxWidth().semantics { heading() },
+    )
 }
 
 /** Vzorec v svetlomodrom rámčeku s neproporcionálnym písmom (ako v ťaháku). */

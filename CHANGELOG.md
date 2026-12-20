@@ -1,5 +1,14 @@
 # Zmeny
 
+## [0.5.0] - 2026-12-20
+### Zmenené
+- Nový vzhľad podľa návrhu „Bento“: svetlosivé pozadie s bielymi kartami, zaoblenia 24 dp, nadpisy a čísla písmom Space Grotesk (OFL, v aplikácii, funguje offline).
+- Domovská obrazovka: karta Pokračuj s naposledy otvorenou položkou, dlaždice Kalkulačky, Diagnostika, Tabuľky, Učivo a Kvíz s počtom položiek, obľúbené ako čipy.
+- Dolná navigácia: Domov, Kalkulačky, Učivo, Obľúbené (nová obrazovka so všetkými obľúbenými). Diagnostika, Tabuľky a Kvíz sa otvárajú z dlaždíc.
+- Kalkulačky: vzorce ako štítky, schéma v bielej karte, výsledok ako veľké číslo v modrej karte s vedľajšími hodnotami v mriežke, rozbaľovací postup výpočtu, tlačidlá Vymazať a Zdieľať.
+- Farebný kód: rezistor s hodnotou v karte, každý pás ako riadok farebných kruhov.
+- Nadpisy sekcií sú tučný text namiesto modrých pásov.
+
 ## [0.4.0] - 2026-12-10
 ### Zmenené
 - Farebné ilustrácie pri každej položke (vlastná vektorová kresba): rezistory s pásmi, SMD, kondenzátory, cievka, LED, čipy, LM317, chladič, batéria, plošný spoj, istič, zásuvka, motor, multimeter a ďalšie.
