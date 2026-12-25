@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Okno pred prvým vykreslením Compose: farba pozadia aplikácie, nie biely záblesk. -->
+    <style name="Theme.Voltik" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

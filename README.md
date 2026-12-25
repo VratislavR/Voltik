@@ -65,6 +65,8 @@ Novú kalkulačku pridáš ako `Calculator` v `calc/` a zaradíš ju do zoznamu 
 ## Licencia
 Zdrojový kód je pod licenciou [MIT](LICENSE). Texty z e-bookov (diagnostické mapy, ťahák, otázky kvízu) sú autorským dielom autora a MIT licencia sa na ne nevzťahuje.
 
+Logo a značka doktorelektro patria autorovi a licencia MIT sa na ne nevzťahuje.
+
 Písmo [Space Grotesk](https://github.com/floriankarsten/space-grotesk) je pod licenciou SIL Open Font License 1.1, jej text je v `app/src/main/assets/licenses/OFL-SpaceGrotesk.txt`.
 
 ## Dokumentácia

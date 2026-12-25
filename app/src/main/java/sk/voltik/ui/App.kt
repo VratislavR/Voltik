@@ -34,6 +34,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Surface
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
+import sk.voltik.ui.theme.SpaceGrotesk
+import sk.voltik.ui.theme.BrandTeal
 import androidx.compose.ui.semantics.heading
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
@@ -203,7 +207,15 @@ private fun HomeScreen(catalog: Catalog, store: Store, open: (String) -> Unit, o
     val count = remember { Tab.entries.associateWith { t -> catalog.items.count { it.tab == t } } }
     val questions = remember { catalog.items.mapNotNull { (it.content as? Content.Test)?.set?.questions?.size }.sum() }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = Spacing.m), verticalArrangement = Arrangement.spacedBy(Spacing.m)) {
-        Column(Modifier.padding(top = Spacing.l)) {
+        Column(Modifier.padding(top = Spacing.m)) {
+            // Značka autora: logo doktorelektro nad názvom aplikácie.
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.s), modifier = Modifier.padding(bottom = Spacing.xs)) {
+                // Logo na tyrkysovom štvorčeku ako ikona aplikácie: čitateľné vo svetlej aj tmavej téme.
+                Box(Modifier.size(32.dp).clip(MaterialTheme.shapes.small).background(BrandTeal), contentAlignment = Alignment.Center) {
+                    Image(painterResource(R.drawable.brand_mark), contentDescription = null, modifier = Modifier.size(24.dp))
+                }
+                Text(stringResource(R.string.brand_name), style = MaterialTheme.typography.titleMedium.copy(fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold), color = c.onSurface)
+            }
             Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
             Text(stringResource(R.string.home_subtitle), style = MaterialTheme.typography.bodyMedium, color = c.onSurfaceVariant)
         }
@@ -252,10 +264,10 @@ private fun ContinueCard(item: Item?, started: Boolean, onOpen: () -> Unit) {
         Row(Modifier.padding(Spacing.m + Spacing.xs), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Spacing.m)) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(Spacing.xs)) {
                 Text(stringResource(if (started) R.string.continue_label else R.string.start_label), style = MaterialTheme.typography.labelMedium,
-                    fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp, color = if (c.hero == c.primary) c.secondaryContainer else c.secondary)
+                    fontWeight = FontWeight.Bold, letterSpacing = 1.5.sp, color = c.onHero)
                 Text(item.title, style = MaterialTheme.typography.headlineSmall)
-                Text(item.group, style = MaterialTheme.typography.bodyMedium, color = c.onHero.copy(alpha = 0.85f))
-                Surface(shape = CircleShape, color = c.secondaryContainer, contentColor = c.onSecondaryContainer, modifier = Modifier.padding(top = Spacing.s)) {
+                Text(item.group, style = MaterialTheme.typography.bodyMedium, color = c.onHero)
+                Surface(shape = CircleShape, color = c.onHero, contentColor = c.hero, modifier = Modifier.padding(top = Spacing.s)) {
                     Text(stringResource(R.string.open), Modifier.padding(horizontal = Spacing.m + Spacing.xs, vertical = Spacing.s + Spacing.xs), fontWeight = FontWeight.Bold)
                 }
             }

@@ -227,11 +227,11 @@ private fun ResultCard(calc: Calculator, outcome: Outcome, inputs: List<Pair<Str
             // Výsledok ako veľké číslo v modrej karte, vedľajšie hodnoty v mriežke pod ním.
             Surface(liveRegion.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = c.hero, contentColor = c.onHero) {
                 Column(Modifier.padding(Spacing.m + Spacing.xs), verticalArrangement = Arrangement.spacedBy(Spacing.m - Spacing.xs)) {
-                    Text(stringResource(R.string.results), style = MaterialTheme.typography.labelLarge, color = c.onHero.copy(alpha = 0.85f), modifier = Modifier.semantics { heading() })
+                    Text(stringResource(R.string.results), style = MaterialTheme.typography.labelLarge, color = c.onHero, modifier = Modifier.semantics { heading() })
                     r.ok?.let { ok -> Surface(shape = CircleShape, color = c.surfaceContainerLowest) { Box(Modifier.padding(horizontal = Spacing.m, vertical = Spacing.xs)) { Verdict(ok) } } }
                     main.forEach { o ->
                         Column {
-                            Text(o.label, style = MaterialTheme.typography.labelLarge, color = c.onHero.copy(alpha = 0.85f))
+                            Text(o.label, style = MaterialTheme.typography.labelLarge, color = c.onHero)
                             // Nová hodnota sa vymení krátkym prelínaním, aby bolo vidno, že sa výsledok zmenil.
                             androidx.compose.animation.AnimatedContent(o.value, transitionSpec = {
                                 (androidx.compose.animation.fadeIn() + androidx.compose.animation.slideInVertically { it / 3 }) togetherWith androidx.compose.animation.fadeOut()
@@ -241,8 +241,8 @@ private fun ResultCard(calc: Calculator, outcome: Outcome, inputs: List<Pair<Str
                     rest.chunked(2).forEach { pair ->
                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Spacing.s + Spacing.xs / 2)) {
                             pair.forEach { o ->
-                                Column(Modifier.weight(1f).fillMaxHeight().clip(MaterialTheme.shapes.medium).background(c.onHero.copy(alpha = 0.12f)).padding(horizontal = Spacing.m - Spacing.xs, vertical = Spacing.s + Spacing.xs / 2)) {
-                                    Text(o.label, style = MaterialTheme.typography.labelMedium, color = c.onHero.copy(alpha = 0.85f))
+                                Column(Modifier.weight(1f).fillMaxHeight().clip(MaterialTheme.shapes.medium).background(c.surfaceContainerLowest.copy(alpha = 0.3f)).padding(horizontal = Spacing.m - Spacing.xs, vertical = Spacing.s + Spacing.xs / 2)) {
+                                    Text(o.label, style = MaterialTheme.typography.labelMedium, color = c.onHero)
                                     Text(o.value, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                                 }
                             }

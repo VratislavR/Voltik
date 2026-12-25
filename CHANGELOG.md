@@ -1,5 +1,11 @@
 # Zmeny
 
+## [0.6.0] - 2026-12-25
+### Zmenené
+- Branding doktorelektro: ikona aplikácie so značkou stetoskop so sondou na tyrkysovej (aj jednofarebná pre tematické ikony Androidu 13+), úvodná obrazovka Androidu 12+ v tyrkysovej.
+- Farby značky v celej aplikácii: tyrkysová #22B8A7 s tmavozeleným textom #0A3A35 na výrazných kartách, oranžová pre vypočítané hodnoty a výber, svetlá aj tmavá téma s overeným kontrastom.
+- Domov: logo a názov doktorelektro nad názvom Voltík; v úvodnom okne „Voltík pripravuje doktorelektro.sk“.
+
 ## [0.5.0] - 2026-12-20
 ### Zmenené
 - Nový vzhľad podľa návrhu „Bento“: svetlosivé pozadie s bielymi kartami, zaoblenia 24 dp, nadpisy a čísla písmom Space Grotesk (OFL, v aplikácii, funguje offline).

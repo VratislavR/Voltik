@@ -46,6 +46,12 @@ Návrh z `ui-ux-pro-max` (indigo + oranžová, claymorphism, font Baloo 2) bol p
 - Ikony: súčiastkové kalkulačky kreslia schematickú značku (rovnaký kód ako schémy), ostatné Material ikony (`ui/ItemIcon.kt`).
 - Dolná navigácia zrušená, záložky sú hore aj na tablete.
 
+## Značka doktorelektro (0.6.0)
+- Farby značky: tyrkysová #22B8A7, tmavozelená #0A3A35, oranžová #F58220 (z loga a banera autora). Logo: `res/drawable-nodpi/brand_mark.png`, ikona: `ic_launcher_foreground.png` (+ `ic_launcher_monochrome.png`) na pozadí #22B8A7.
+- Svetlá téma: primary #0B6E64 (biely text 6,1 : 1), výrazné karty `hero` #22B8A7 s textom #0A3A35 (5,1 : 1), `secondaryContainer` #FFC48F s #0A3A35 (8,1 : 1) pre vypočítané dlaždice, vybraný režim a navigáciu, pozadie #F2F6F6, text #10201E (15,5 : 1), sekundárny text #475755 (7,0 : 1).
+- Tmavá téma: primary #5FD8C9 na #00382F (7,6 : 1), `hero` #0F4F48 s bielym (9,4 : 1), `secondaryContainer` #7A3A00 s #FFDCC2 (6,7 : 1), pozadie #0B1514, text #E3EEEC (15,7 : 1).
+- Oranžová #F58220 je len dekorácia (logo, ilustrácie): s textom by nemala kontrast.
+
 ## Smer „Bento“ (0.5.0)
 - Vybraný z troch návrhov (A Bento, B Osciloskop, C Ťahák 2.0) na plátne návrhov.
 - Pozadie #F3F5F9, karty biele (`surfaceContainerLowest`), rádius 24 dp (`shapes.large`), menšie prvky 12–16 dp.
